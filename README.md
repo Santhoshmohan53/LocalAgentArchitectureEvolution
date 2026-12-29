@@ -1,0 +1,30 @@
+﻿# Local Agent Architecture Evolution Harness
+
+Local-only Windows 11 research harness. It measures fixed, audited operations and inventories host capabilities; it does not execute LLM-generated commands or control the desktop.
+
+## Run (PowerShell)
+
+```powershell
+cd 'C:\Users\user\Documents\My Workspace\LocalAgentArchitectureEvolution'
+py -3 -m unittest discover -s tests -v
+py -3 arch_evolve.py probe
+py -3 arch_evolve.py benchmark --trials 3
+py -3 arch_evolve.py enumerate
+```
+
+## Safety
+- All file operations are confined to Python TemporaryDirectory instances.
+- PowerShell benchmark runs only `$PSVersionTable.PSVersion.ToString()`.
+- No generated shell/Python is executed; no model calls, browser automation, network calls, package installs, system setting changes, or UI actions.
+- `human_paced_sendinput` is intentionally excluded; anti-detection/anti-flagging behavior is not implemented. `human_approved_input` is the permitted replacement.
+- The llama.cpp endpoint is inventoried but not called by the deterministic benchmark.
+
+## What is measured
+Ten real local tasks: temporary file create/read/rename; nested directory traversal; SHA256 integrity; JSON required-field validation; allowlisted read-only PowerShell version query; exact SymPy equation; SQLite WAL commit/rollback; Python subprocess success/timeout/nonzero handling; read-only Windows UIA top-level tree enumeration; synthetic image frame-difference detection. Three trials by default. Latency is measured; `tracemalloc` is Python allocation peak, not whole-process RAM.
+
+## Architecture search status
+The four-gene space contains 192 combinations. Enumeration and static coherence checks are supported. A genome is **not assigned fitness** merely because its gene names sound promising. End-to-end ranking is blocked until each candidate's perception, routing, actuation and verification adapters are implemented and exercised against the same interactive task suite. The baseline `uia_tree + raw_text_prompt + cmd_first + exit_code_and_hash_diff` is not considered fully runnable until UIA observation and actual goal-based verification are integrated.
+
+## Capability caveats
+Host probes distinguish installed libraries, runtime type availability and tested behavior. Windows UI Automation can be queried read-only through the .NET UIAutomation assemblies; event hooks, OCR recognition and end-to-end actuation are not claimed as working by this harness. Screen-diff prerequisites (Pillow/NumPy) do not prove OCR.
+

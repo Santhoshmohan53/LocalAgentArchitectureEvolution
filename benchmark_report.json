@@ -1,0 +1,222 @@
+{
+  "run_id": "81f415b9-64fe-48b5-90c8-745c06bb1867",
+  "trials": 3,
+  "tasks_per_trial": 10,
+  "passed": 30,
+  "total": 30,
+  "pass_rate": 1.0,
+  "median_latency_ms": 13.342700000066543,
+  "peak_python_tracemalloc_bytes": 38489363,
+  "results": [
+    {
+      "trial": 1,
+      "name": "file_create_read_rename",
+      "passed": true,
+      "elapsed_ms": 11.575700002140366,
+      "detail": "create/read/rename/read verified"
+    },
+    {
+      "trial": 1,
+      "name": "nested_directory_traversal",
+      "passed": true,
+      "elapsed_ms": 10.259900001983624,
+      "detail": "found 3 expected files"
+    },
+    {
+      "trial": 1,
+      "name": "sha256_integrity",
+      "passed": true,
+      "elapsed_ms": 12.297699999180622,
+      "detail": "sha256=e190979af97c2da4\u2026"
+    },
+    {
+      "trial": 1,
+      "name": "json_schema_validation",
+      "passed": true,
+      "elapsed_ms": 1.1745000010705553,
+      "detail": "JSON round-trip and required-field checks passed"
+    },
+    {
+      "trial": 1,
+      "name": "powershell_allowlisted_readonly",
+      "passed": true,
+      "elapsed_ms": 233.21199999918463,
+      "detail": "PowerShell 5.1.26100.10248"
+    },
+    {
+      "trial": 1,
+      "name": "sympy_exact_equation",
+      "passed": true,
+      "elapsed_ms": 1846.48439999728,
+      "detail": "exact roots=[5]"
+    },
+    {
+      "trial": 1,
+      "name": "sqlite_wal_transaction",
+      "passed": true,
+      "elapsed_ms": 17.70280000346247,
+      "detail": "WAL commit persisted; rollback isolated"
+    },
+    {
+      "trial": 1,
+      "name": "python_subprocess_timeout_error",
+      "passed": true,
+      "elapsed_ms": 424.6761999966111,
+      "detail": "success, timeout and nonzero exit handled"
+    },
+    {
+      "trial": 1,
+      "name": "uia_readonly_snapshot",
+      "passed": true,
+      "elapsed_ms": 473.9140000019688,
+      "detail": "read-only UIA top-level elements=12"
+    },
+    {
+      "trial": 1,
+      "name": "synthetic_frame_diff",
+      "passed": true,
+      "elapsed_ms": 265.3571999981068,
+      "detail": "synthetic changed pixels=64"
+    },
+    {
+      "trial": 2,
+      "name": "file_create_read_rename",
+      "passed": true,
+      "elapsed_ms": 4.724099999293685,
+      "detail": "create/read/rename/read verified"
+    },
+    {
+      "trial": 2,
+      "name": "nested_directory_traversal",
+      "passed": true,
+      "elapsed_ms": 9.746100000484148,
+      "detail": "found 3 expected files"
+    },
+    {
+      "trial": 2,
+      "name": "sha256_integrity",
+      "passed": true,
+      "elapsed_ms": 13.342700000066543,
+      "detail": "sha256=e190979af97c2da4\u2026"
+    },
+    {
+      "trial": 2,
+      "name": "json_schema_validation",
+      "passed": true,
+      "elapsed_ms": 1.1587000008148607,
+      "detail": "JSON round-trip and required-field checks passed"
+    },
+    {
+      "trial": 2,
+      "name": "powershell_allowlisted_readonly",
+      "passed": true,
+      "elapsed_ms": 218.7061000004178,
+      "detail": "PowerShell 5.1.26100.10248"
+    },
+    {
+      "trial": 2,
+      "name": "sympy_exact_equation",
+      "passed": true,
+      "elapsed_ms": 4.706400002760347,
+      "detail": "exact roots=[5]"
+    },
+    {
+      "trial": 2,
+      "name": "sqlite_wal_transaction",
+      "passed": true,
+      "elapsed_ms": 17.011700001603458,
+      "detail": "WAL commit persisted; rollback isolated"
+    },
+    {
+      "trial": 2,
+      "name": "python_subprocess_timeout_error",
+      "passed": true,
+      "elapsed_ms": 411.47339999952237,
+      "detail": "success, timeout and nonzero exit handled"
+    },
+    {
+      "trial": 2,
+      "name": "uia_readonly_snapshot",
+      "passed": true,
+      "elapsed_ms": 481.1690999995335,
+      "detail": "read-only UIA top-level elements=12"
+    },
+    {
+      "trial": 2,
+      "name": "synthetic_frame_diff",
+      "passed": true,
+      "elapsed_ms": 1.258099997357931,
+      "detail": "synthetic changed pixels=64"
+    },
+    {
+      "trial": 3,
+      "name": "file_create_read_rename",
+      "passed": true,
+      "elapsed_ms": 6.500100000266684,
+      "detail": "create/read/rename/read verified"
+    },
+    {
+      "trial": 3,
+      "name": "nested_directory_traversal",
+      "passed": true,
+      "elapsed_ms": 9.674500000983244,
+      "detail": "found 3 expected files"
+    },
+    {
+      "trial": 3,
+      "name": "sha256_integrity",
+      "passed": true,
+      "elapsed_ms": 11.876100001245504,
+      "detail": "sha256=e190979af97c2da4\u2026"
+    },
+    {
+      "trial": 3,
+      "name": "json_schema_validation",
+      "passed": true,
+      "elapsed_ms": 1.1510000003909227,
+      "detail": "JSON round-trip and required-field checks passed"
+    },
+    {
+      "trial": 3,
+      "name": "powershell_allowlisted_readonly",
+      "passed": true,
+      "elapsed_ms": 223.19040000002133,
+      "detail": "PowerShell 5.1.26100.10248"
+    },
+    {
+      "trial": 3,
+      "name": "sympy_exact_equation",
+      "passed": true,
+      "elapsed_ms": 4.715700000815559,
+      "detail": "exact roots=[5]"
+    },
+    {
+      "trial": 3,
+      "name": "sqlite_wal_transaction",
+      "passed": true,
+      "elapsed_ms": 18.369299999903888,
+      "detail": "WAL commit persisted; rollback isolated"
+    },
+    {
+      "trial": 3,
+      "name": "python_subprocess_timeout_error",
+      "passed": true,
+      "elapsed_ms": 410.9342000010656,
+      "detail": "success, timeout and nonzero exit handled"
+    },
+    {
+      "trial": 3,
+      "name": "uia_readonly_snapshot",
+      "passed": true,
+      "elapsed_ms": 480.6734999983746,
+      "detail": "read-only UIA top-level elements=12"
+    },
+    {
+      "trial": 3,
+      "name": "synthetic_frame_diff",
+      "passed": true,
+      "elapsed_ms": 1.3853999989805743,
+      "detail": "synthetic changed pixels=64"
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+﻿{
+  "os": "Windows-11-10.0.26200-SP0",
+  "python": "3.12.5",
+  "modules": {
+    "win32gui": true,
+    "PIL": true,
+    "numpy": true,
+    "sympy": true,
+    "comtypes": true,
+    "pywinauto": false,
+    "uiautomation": false
+  },
+  "uia_dotnet_readonly": {
+    "available": true,
+    "probe": {
+      "count": 12,
+      "names": [
+        "",
+        "",
+        "Connect ChatGPT to Antigravity CLI - Google Chrome",
+        "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+        "A.C.C. Collection Inquiry..."
+      ]
+    }
+  },
+  "win32_event_hook": {
+    "available": false,
+    "tested": false
+  },
+  "screen_diff": {
+    "available": true,
+    "tested_on_synthetic_frames": true
+  },
+  "windows_ocr": {
+    "runtime_type": "available",
+    "end_to_end_ocr_tested": false
+  },
+  "llama_cpp": {
+    "url": "http://127.0.0.1:8089",
+    "model_probe": "not used by deterministic benchmark"
+  }
+}

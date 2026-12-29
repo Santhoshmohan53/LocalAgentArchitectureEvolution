@@ -1,0 +1,31 @@
+trial,name,passed,elapsed_ms,detail
+1,file_create_read_rename,True,11.575700002140366,create/read/rename/read verified
+1,nested_directory_traversal,True,10.259900001983624,found 3 expected files
+1,sha256_integrity,True,12.297699999180622,sha256=e190979af97c2da4…
+1,json_schema_validation,True,1.1745000010705553,JSON round-trip and required-field checks passed
+1,powershell_allowlisted_readonly,True,233.21199999918463,PowerShell 5.1.26100.10248
+1,sympy_exact_equation,True,1846.48439999728,exact roots=[5]
+1,sqlite_wal_transaction,True,17.70280000346247,WAL commit persisted; rollback isolated
+1,python_subprocess_timeout_error,True,424.6761999966111,"success, timeout and nonzero exit handled"
+1,uia_readonly_snapshot,True,473.9140000019688,read-only UIA top-level elements=12
+1,synthetic_frame_diff,True,265.3571999981068,synthetic changed pixels=64
+2,file_create_read_rename,True,4.724099999293685,create/read/rename/read verified
+2,nested_directory_traversal,True,9.746100000484148,found 3 expected files
+2,sha256_integrity,True,13.342700000066543,sha256=e190979af97c2da4…
+2,json_schema_validation,True,1.1587000008148607,JSON round-trip and required-field checks passed
+2,powershell_allowlisted_readonly,True,218.7061000004178,PowerShell 5.1.26100.10248
+2,sympy_exact_equation,True,4.706400002760347,exact roots=[5]
+2,sqlite_wal_transaction,True,17.011700001603458,WAL commit persisted; rollback isolated
+2,python_subprocess_timeout_error,True,411.47339999952237,"success, timeout and nonzero exit handled"
+2,uia_readonly_snapshot,True,481.1690999995335,read-only UIA top-level elements=12
+2,synthetic_frame_diff,True,1.258099997357931,synthetic changed pixels=64
+3,file_create_read_rename,True,6.500100000266684,create/read/rename/read verified
+3,nested_directory_traversal,True,9.674500000983244,found 3 expected files
+3,sha256_integrity,True,11.876100001245504,sha256=e190979af97c2da4…
+3,json_schema_validation,True,1.1510000003909227,JSON round-trip and required-field checks passed
+3,powershell_allowlisted_readonly,True,223.19040000002133,PowerShell 5.1.26100.10248
+3,sympy_exact_equation,True,4.715700000815559,exact roots=[5]
+3,sqlite_wal_transaction,True,18.369299999903888,WAL commit persisted; rollback isolated
+3,python_subprocess_timeout_error,True,410.9342000010656,"success, timeout and nonzero exit handled"
+3,uia_readonly_snapshot,True,480.6734999983746,read-only UIA top-level elements=12
+3,synthetic_frame_diff,True,1.3853999989805743,synthetic changed pixels=64

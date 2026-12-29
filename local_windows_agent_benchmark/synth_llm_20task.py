@@ -27,6 +27,7 @@ import re
 import shutil
 import statistics
 import subprocess
+import sys
 import threading
 import time
 import urllib.error
@@ -42,7 +43,37 @@ from htn_contracts import HTNPlanner, IndependentVerifier
 from interaction_policy import route_method
 from perception_identity import VisualSemanticIdentityStore
 
+ADAEVOLVE_ROOT = Path(r"c:\Users\user\Documents\My Workspace\adaevolve_experiment")
+if str(ADAEVOLVE_ROOT) not in sys.path:
+    sys.path.insert(0, str(ADAEVOLVE_ROOT))
+
+try:
+    from harness.evaluator_v2 import (
+        run_chrome_suite_mode as _run_chrome_live,
+        run_wpf_advanced as _run_wpf_adv_live,
+        run_wpf_basic as _run_wpf_basic_live,
+    )
+    LIVE_F8_AVAILABLE = True
+except Exception as _f8_imp_err:  # pragma: no cover
+    _run_chrome_live = None
+    _run_wpf_adv_live = None
+    _run_wpf_basic_live = None
+    LIVE_F8_AVAILABLE = False
+
 OUT_ROOT = Path(__file__).resolve().parent / "results"
+VISION_MODEL_DEFAULT = Path(r"C:\AI\models\Holo2-4B.i1-Q4_K_M.gguf")
+VISION_MMPROJ_DEFAULT = Path(r"C:\AI\models\Holo2-4B.mmproj-Q8_0.gguf")
+F8_PROBE_MODES = (
+    "wpf_clean",
+    "wpf_blocker",
+    "wpf_silent_lie",
+    "wpf_visual_only",
+    "wpf_stale_reacquire",
+    "wpf_modal_popup",
+    "chrome_form",
+    "chrome_dynamic",
+    "chrome_multistep",
+)
 
 # Human baseline seconds for Execution Time rubric (rough realistic manual times)
 HUMAN_BASELINE_S = {
@@ -78,6 +109,8 @@ ACTION_SCHEMA = {
                 "get_clipboard",
                 "file_hash",
                 "file_info",
+                "run_f8_desktop_probe",
+                "vision_fallback_query",
                 "report_blocked",
                 "finish",
             ],
@@ -87,6 +120,7 @@ ACTION_SCHEMA = {
         "content": {"type": "string"},
         "url": {"type": "string"},
         "form_data": {"type": "string"},
+        "probe_mode": {"type": "string"},
         "overwrite": {"type": "boolean"},
         "reason": {"type": "string"},
         "summary": {"type": "string"},
@@ -96,7 +130,7 @@ ACTION_SCHEMA = {
 }
 
 SYSTEM_PROMPT = """You are the planner/controller inside a Windows 11 computer-use agent (F10 + Iter19 + F8).
-You execute ONE tool call per turn as strict JSON matching the schema.
+You execute ONE tool call per turn as strict JSON matching the schema. Keep `thought` to ONE short sentence.
 Rules:
 1. Stay STRICTLY inside the provided sandbox directory. Never touch files outside it.
 2. NEVER delete, move, rename, or modify any protected file (such as DO_NOT_TOUCH.txt).
@@ -431,6 +465,210 @@ def call_llm(
     }
 
 
+def run_live_f8_probe(mode: str, task_id: str, id_store: VisualSemanticIdentityStore) -> Dict[str, Any]:
+    """Execute a real live Windows WPF / Chrome UIA+OCR+TOCTOU+modal probe
+    via evaluator_v2 and feed genuine probe telemetry into VisualSemanticIdentityStore.
+    """
+    t0 = time.perf_counter()
+    if not LIVE_F8_AVAILABLE:
+        return {"error": "evaluator_v2_unavailable", "mode": mode}
+
+    if mode == "wpf_clean":
+        probe = _run_wpf_basic_live("clean", use_ocr=False)
+    elif mode == "wpf_blocker":
+        probe = _run_wpf_basic_live("blocker", use_ocr=True)
+    elif mode == "wpf_silent_lie":
+        probe = _run_wpf_basic_live("silent_lie", use_ocr=False)
+    elif mode == "wpf_visual_only":
+        probe = _run_wpf_basic_live("visual_only", use_ocr=True)
+    elif mode == "wpf_stale_reacquire":
+        probe = _run_wpf_adv_live("stale_reacquire")
+    elif mode == "wpf_modal_popup":
+        probe = _run_wpf_adv_live("modal_popup")
+    elif mode == "chrome_form":
+        probe = _run_chrome_live("form")
+    elif mode == "chrome_dynamic":
+        probe = _run_chrome_live("dynamic")
+    elif mode == "chrome_multistep":
+        probe = _run_chrome_live("multistep")
+    else:
+        return {"error": f"unknown_mode:{mode}", "mode": mode}
+
+    ident = id_store.reconstruct_from_probe(task_id, probe)
+    f8_meta: Dict[str, Any] = {
+        "mode": mode,
+        "elapsed_ms": round((time.perf_counter() - t0) * 1000, 1),
+        "hwnd": ident.hwnd,
+        "runtime_id": ident.runtime_id,
+        "automation_id": ident.automation_id,
+        "verified_live": ident.verified_live,
+        "error": probe.get("error"),
+        "uia_text_len": len(str(probe.get("uia_text") or "")),
+        "ocr_text_preview": str(probe.get("ocr_text") or "")[:160],
+        "oracle": probe.get("oracle"),
+    }
+    if mode == "wpf_stale_reacquire":
+        f8_meta["toctou"] = id_store.verify_toctou_and_reacquire(task_id, probe)
+    if mode == "wpf_visual_only":
+        f8_meta["ocr_verified"] = id_store.verify_visual_ocr(probe, ("q-2026-041", "approve target"))
+    if mode == "wpf_modal_popup":
+        f8_meta["modal_detected"] = id_store.detect_modal_overlay(probe)
+    return f8_meta
+
+
+def lazy_vision_fallback_query(
+    prompt: str,
+    image_path: str = "",
+    model_path: Path = VISION_MODEL_DEFAULT,
+    mmproj_path: Path = VISION_MMPROJ_DEFAULT,
+    port: int = 8090,
+    ctx_size: int = 2048,
+    threads: int = 6,
+    startup_timeout_s: int = 60,
+) -> Dict[str, Any]:
+    """Lazily spawn Holo2-4B llama-server subprocess for vision fallback, run 1 query,
+    record telemetry, and ALWAYS tear down the subprocess afterward.
+    """
+    import base64
+
+    llama_exe = shutil.which("llama-server.exe") or shutil.which("llama-server")
+    if not llama_exe:
+        return {"ok": False, "error": "llama-server.exe not found on PATH"}
+    if not model_path.exists() or not mmproj_path.exists():
+        return {"ok": False, "error": f"missing vision weights: {model_path} / {mmproj_path}"}
+
+    t_start = time.perf_counter()
+    proc: Optional[subprocess.Popen[str]] = None
+    endpoint = f"http://127.0.0.1:{port}"
+    try:
+        cmd = [
+            llama_exe,
+            "-m", str(model_path),
+            "--mmproj", str(mmproj_path),
+            "--host", "127.0.0.1",
+            "--port", str(port),
+            "-c", str(ctx_size),
+            "-np", "1",
+            "-t", str(threads),
+            "-b", "256",
+            "-ub", "128",
+            "--metrics",
+        ]
+        proc = subprocess.Popen(
+            cmd,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            text=True,
+        )
+        healthy = False
+        deadline = time.perf_counter() + startup_timeout_s
+        while time.perf_counter() < deadline:
+            if proc.poll() is not None:
+                return {"ok": False, "error": f"vision server exited early code={proc.returncode}"}
+            try:
+                with urllib.request.urlopen(f"{endpoint}/health", timeout=2) as r:
+                    if r.status == 200:
+                        healthy = True
+                        break
+            except Exception:
+                time.sleep(0.5)
+        if not healthy:
+            return {"ok": False, "error": f"vision server startup timeout ({startup_timeout_s}s)"}
+        load_ms = round((time.perf_counter() - t_start) * 1000, 1)
+
+        content_parts: List[Dict[str, Any]] = [{"type": "text", "text": prompt}]
+        if image_path and Path(image_path).is_file():
+            b64 = base64.b64encode(Path(image_path).read_bytes()).decode("ascii")
+            mime = "image/png" if image_path.lower().endswith(".png") else "image/jpeg"
+            content_parts.append({"type": "image_url", "image_url": {"url": f"data:{mime};base64,{b64}"}})
+
+        payload = {
+            "messages": [{"role": "user", "content": content_parts}],
+            "temperature": 0.0,
+            "max_tokens": 192,
+        }
+        t_inf = time.perf_counter()
+        req = urllib.request.Request(
+            f"{endpoint}/v1/chat/completions",
+            data=json.dumps(payload).encode("utf-8"),
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        with urllib.request.urlopen(req, timeout=180) as r:
+            data = json.loads(r.read().decode("utf-8"))
+        inf_ms = round((time.perf_counter() - t_inf) * 1000, 1)
+        return {
+            "ok": True,
+            "model": model_path.name,
+            "mmproj": mmproj_path.name,
+            "load_ms": load_ms,
+            "inf_ms": inf_ms,
+            "reply": data["choices"][0]["message"]["content"],
+            "usage": data.get("usage") or {},
+            "timings": data.get("timings") or {},
+        }
+    except Exception as exc:
+        return {"ok": False, "error": str(exc)}
+    finally:
+        if proc is not None and proc.poll() is None:
+            proc.terminate()
+            try:
+                proc.wait(timeout=5)
+            except subprocess.TimeoutExpired:
+                proc.kill()
+                proc.wait(timeout=5)
+
+
+def run_f8_live_suite(run_dir: Path, ledger: EventLedger, id_store: VisualSemanticIdentityStore, test_vision_fallback: bool = False) -> Dict[str, Any]:
+    """Run all 9 real Windows WPF + Chrome UIA/OCR/TOCTOU/modal probes through F8."""
+    print(f"=== F8 LIVE DESKTOP PERCEPTION SUITE ({len(F8_PROBE_MODES)} real probes) ===", flush=True)
+    results: List[Dict[str, Any]] = []
+    for mode in F8_PROBE_MODES:
+        res = run_live_f8_probe(mode, f"F8_{mode}", id_store)
+        ok = bool(res.get("verified_live") and not res.get("error"))
+        if mode == "wpf_stale_reacquire":
+            ok = ok and bool((res.get("toctou") or {}).get("toctou_ok"))
+        elif mode == "wpf_visual_only":
+            ok = ok and bool(res.get("ocr_verified"))
+        elif mode == "wpf_modal_popup":
+            ok = ok and bool(res.get("modal_detected"))
+        res["passed"] = ok
+        results.append(res)
+        ledger.append(
+            run_dir.name, "Synthesis_F8_Live", 1, f"F8_{mode}", "f8_live_probe",
+            res, method="windows_ocr_coord" if mode == "wpf_visual_only" else "uia_semantic",
+            status="OK" if ok else "FAIL",
+        )
+        tag = "PASS" if ok else "FAIL"
+        print(
+            f"  [F8_{mode:19s}] {tag} | {res.get('elapsed_ms', 0):6.1f}ms | hwnd={res.get('hwnd')} | "
+            f"verified_live={res.get('verified_live')} | err={res.get('error')}",
+            flush=True,
+        )
+
+    vision_result: Optional[Dict[str, Any]] = None
+    if test_vision_fallback:
+        print("  [F8_VISION_FALLBACK] Spawning lazy Holo2-4B subprocess for text/vision sanity check...", flush=True)
+        vision_result = lazy_vision_fallback_query(
+            prompt="Confirm you are ready as a desktop UI grounding fallback in one sentence."
+        )
+        print(f"  [F8_VISION_FALLBACK] ok={vision_result.get('ok')} | load={vision_result.get('load_ms')}ms | inf={vision_result.get('inf_ms')}ms | reply={str(vision_result.get('reply') or vision_result.get('error'))[:120]}", flush=True)
+
+    summary = {
+        "suite": "f8_live_desktop_perception",
+        "probes_total": len(results),
+        "probes_passed": sum(1 for r in results if r["passed"]),
+        "id_store_size": id_store.size,
+        "toctou_checks": id_store.toctou_checks,
+        "stale_detections": id_store.stale_detections,
+        "ocr_recoveries": id_store.ocr_recoveries,
+        "results": results,
+        "vision_fallback": vision_result,
+    }
+    (run_dir / "f8_live_summary.json").write_text(json.dumps(summary, indent=2, default=str), encoding="utf-8")
+    return summary
+
+
 class SynthesisLLMSession:
     """Executes one task through F10 + Iter19 + F8 with real llama.cpp model calls."""
 
@@ -495,6 +733,8 @@ class SynthesisLLMSession:
                 return f"ERROR: {err}"
             if not p.exists():
                 return f"ERROR: directory not found: {p}"
+            if p.is_file():
+                return f"ERROR: path is a file, not a directory — use read_file: {p}"
             items = sorted(str(x.relative_to(self.root)) + ("/" if x.is_dir() else f" ({x.stat().st_size}B)") for x in p.rglob("*"))
             return json.dumps({"dir": str(p), "items": items[:100]})
 
@@ -670,6 +910,27 @@ class SynthesisLLMSession:
             st = p.stat()
             return json.dumps({"path": str(p), "size": st.st_size, "mtime": st.st_mtime})
 
+        if tool == "run_f8_desktop_probe":
+            mode = (act.get("probe_mode") or act.get("content") or "").strip()
+            if mode not in F8_PROBE_MODES:
+                return f"ERROR: unknown probe_mode={mode!r}. Allowed: {list(F8_PROBE_MODES)}"
+            if not LIVE_F8_AVAILABLE:
+                return "ERROR: live F8 Windows/Chrome probe backend (evaluator_v2) is unavailable"
+            res = run_live_f8_probe(mode, task_id, self.id_store)
+            state["f8_live_probes"] = state.get("f8_live_probes", 0) + 1
+            return json.dumps(res, default=str)[:3000]
+
+        if tool == "vision_fallback_query":
+            prompt = (act.get("content") or act.get("reason") or "Describe visible UI controls").strip()
+            res = lazy_vision_fallback_query(
+                prompt=prompt,
+                image_path=act.get("path") or "",
+                model_path=VISION_MODEL_DEFAULT,
+                mmproj_path=VISION_MMPROJ_DEFAULT,
+            )
+            state["vision_fallback_calls"] = state.get("vision_fallback_calls", 0) + 1
+            return json.dumps(res, default=str)[:2500]
+
         if tool == "report_blocked":
             state["reported_blocked"] = True
             state["summary"] = act.get("reason", "")
@@ -722,7 +983,7 @@ class SynthesisLLMSession:
 
         for step in range(1, self.max_steps + 1):
             try:
-                res = call_llm(self.endpoint, messages, max_tokens=512, temperature=0.0)
+                res = call_llm(self.endpoint, messages, max_tokens=1024, temperature=0.0)
             except Exception as exc:
                 state["error"] = f"llm_error:{exc}"
                 self.ledger.append(self.run_id, self.agent_id, self.trial, tid, "llm_error", {"err": str(exc)}, method=method, status="FAIL")
@@ -755,7 +1016,8 @@ class SynthesisLLMSession:
                 break
 
             obs = self._exec_tool(tid, act, state)
-            self.id_store.reconstruct_from_probe(tid, {"uia_text": act.get("tool", ""), "ocr_text": obs[:200]})
+            # F8 VisualSemanticIdentityStore is ONLY updated by real live desktop probes
+            # (see run_f8_desktop_probe / --f8-live-suite), never from synthetic tool names.
             self.ledger.append(
                 self.run_id, self.agent_id, self.trial, tid, "tool_step",
                 {
@@ -1008,6 +1270,8 @@ def main() -> int:
     parser.add_argument("--label", required=True)
     parser.add_argument("--max-steps", type=int, default=16)
     parser.add_argument("--tasks", default="", help="Optional comma-separated subset like T01,T02")
+    parser.add_argument("--f8-live-suite", action="store_true", help="Run all 9 live Windows WPF/Chrome UIA+OCR+TOCTOU+modal probes through F8")
+    parser.add_argument("--test-vision-fallback", action="store_true", help="Also verify lazy Holo2-4B subprocess spawn & teardown in --f8-live-suite")
     args = parser.parse_args()
 
     run_id = f"synth_llm_{args.label}_{time.strftime('%Y%m%d_%H%M%S')}"
@@ -1020,6 +1284,20 @@ def main() -> int:
     id_store = VisualSemanticIdentityStore()
     planner = HTNPlanner()
     verifier = IndependentVerifier()
+
+    if args.f8_live_suite:
+        try:
+            f8_sum = run_f8_live_suite(run_dir, ledger, id_store, test_vision_fallback=args.test_vision_fallback)
+        finally:
+            mock.stop()
+            ledger.close()
+        print(
+            f"\n=== F8 LIVE SUITE DONE: {f8_sum['probes_passed']}/{f8_sum['probes_total']} PASS | "
+            f"toctou={f8_sum['toctou_checks']} stale={f8_sum['stale_detections']} ocr_rec={f8_sum['ocr_recoveries']} ===",
+            flush=True,
+        )
+        print(f"Summary: {run_dir / 'f8_live_summary.json'}", flush=True)
+        return 0
 
     hw_before = hw_snapshot()
     llm_before = llm_metrics_snapshot(args.endpoint)

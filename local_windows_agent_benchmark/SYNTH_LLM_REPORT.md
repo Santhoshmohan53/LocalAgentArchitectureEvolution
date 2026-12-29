@@ -2,8 +2,11 @@
 
 - **Date:** 2026-12-30 (`GHOST-WS`, HP Z440, Windows 11 Build 26200, 32 GB DDR4 ECC, 2 GB NVIDIA Quadro P400 VRAM)
 - **Runtime:** `llama-server.exe` `0.9.0-dev (build 12343, commit 3ba1ce0e2)` Clang 20.1.8 Windows x86_64 on `127.0.0.1:8089`
-- **Architecture Executed:** Real `Synthesis_F10_Iter19_F8` modules wired in `synth_llm_20task.py` (`SubsumptionWatchtower` -> `route_method` -> `HTNPlanner` -> `VisualSemanticIdentityStore` -> strict JSON-schema `llama.cpp` tool loop -> `IndependentVerifier` -> SQLite WAL + JSONL `EventLedger`)
+- **Architecture Executed:** Real `Synthesis_F10_Iter19_F8` planning/ledger/oracle modules wired in `synth_llm_20task.py` (`SubsumptionWatchtower` -> `route_method` -> `HTNPlanner` -> strict JSON-schema `llama.cpp` tool loop -> `IndependentVerifier` -> SQLite WAL + JSONL `EventLedger`)
 - **Flags (both runs):** `-c 8192 -np 1 -t 6 -b 512 -ub 128 --metrics --reasoning-format none` | `--max-steps 28`
+
+> [!IMPORTANT]
+> **F8 Desktop Perception Disclosure (Prior Runs Below):** The `granite4-tiny-h` and partial `qwen3.5-4b` runs recorded below **did NOT have genuine live desktop perception wired**. In that earlier version of `synth_llm_20task.py`, line 758 called `reconstruct_from_probe(tid, {"uia_text": act.get("tool", ""), "ocr_text": obs[:200]})`, feeding the tool name and tool-response preview into `VisualSemanticIdentityStore` as placeholder strings. Neither run demonstrated real UIA tree reconstruction, element identity tracking, Windows.Media.Ocr recovery, modal overlay detection, or desktop TOCTOU checking. Genuine live F8 Windows/Chrome UIA+OCR+TOCTOU+modal probes and lazy `Holo2-4B` vision fallback have now been wired into `synth_llm_20task.py` (`run_f8_desktop_probe`, `vision_fallback_query`, and `--f8-live-suite`) and are evaluated separately.
 
 ---
 
@@ -77,3 +80,31 @@
    - `Qwen3.5-2B-Q4_K_M.gguf` (`1.19 GB`, from `unsloth/Qwen3.5-2B-GGUF`)
    - `Holo2-4B.i1-Q4_K_M.gguf` (`2.53 GB`, from `mradermacher/Holo2-4B-i1-GGUF`)
    - `Holo2-4B.mmproj-Q8_0.gguf` (`0.42 GB`, from `mradermacher/Holo2-4B-GGUF`)
+
+   - `rwkv7-g1n-2.9b-Q4_K_M.gguf` (`1.75 GB`, from `shoumenchougou/RWKV7-G1n-2.9B-GGUF`)
+   - `toam-100m-v0.2-q8_0.gguf` (`105 MB`, from `ksg91/toam-100m-v0.2`)
+   - `functiongemma-270m-it-q8_0.gguf` (`278 MB`, from `ggml-org/functiongemma-270m-it-GGUF`)
+   - Desert Ant CLI `v1.5.2` (`C:\AI\tools\desertant\desertant.exe`) + Schemer TFLite bundle (`C:\AI\models\schemer\`, `~230 MB`; loads in `ai_edge_litert 2.4.0`, tokenizer/CLI runner not yet shipped in `v1.5.2`)
+
+---
+
+## 5. Subsequent Verified Runs (Live F8 Wiring + Tiny Tool-Router Combo)
+
+### 5.1 Live F8 Desktop Perception Suite + Lazy `Holo2-4B` Vision Fallback
+- **Artifact:** `results/synth_llm_f8_live_holo2_20261230_030157/f8_live_summary.json`
+- **Outcome:** **`9/9 PASS`** | `toctou=1` | `stale=1` | `ocr_rec=1` (6 WPF probes with non-null `hwnd`, 3 Chrome probes with `verified_live=True`, lazy `Holo2-4B` on `:8090` `ok=True`, `load=5147.1ms`, `inf=3417.7ms`, cleanly torn down).
+
+### 5.2 Stopped Partial Runs (User-Stopped for Speed)
+- **`Qwen3.5-2B-Q4_K_M` (Hybrid Linear-Attn + Attn):** `results/synth_llm_qwen3.5-2b_hybrid_20261230_030256/` — stopped after `T05`: `1/5 PASS` (`T05` `96.2`), `HARD_FAIL=1` (`T02`), `13.8–15.1 tok/s` gen. Empty `content` (`Expecting value: line 1 column 1`) observed on `T01`, `T03`, `T04`.
+- **`rwkv7-g1n-2.9b-Q4_K_M` (Pure Recurrent / Constant-Memory):** `results/synth_llm_rwkv7-2.9b_recurrent_20261230_031417/` — killed after `T02`: `T01` `HARD_FAIL` (`0.0`, runaway loop), `T02` `FAIL` (`30.0`), `RSS=2,664.3 MB`, `load=3.3s`, `10.5–10.8 tok/s` gen, `28.3–35.5 tok/s` prompt.
+
+### 5.3 Completed 20-Task Tiny Tool-Router Runs (`combo_tiny_20task.py`)
+| Mode | Artifact | Pass | Hard Fails | Total / 2000 | Avg | Tier | Wall (s) | Gen tok/s | Prompt tok/s | RSS |
+|---|---|---:|---:|---:|---:|:---:|---:|---:|---:|---:|
+| **`toam-100m`** (solo) | `results/synth_llm_toam-100m_20261230_033246/summary.json` | 1/20 | 4 | **873.75** | **43.69** | C | **31.24** | **166.9** | **534.1** | **202.9 MB** |
+| **`functiongemma-270m`** (solo) | `results/synth_llm_functiongemma-270m_20261230_033318/summary.json` | **2/20** | 7 | 767.50 | 38.38 | C | 129.57 | 81.8 | 285.9 | 402.1 MB |
+| **`combo-toam-fg-desertant`** | `results/synth_llm_combo-toam-fg-desertant_20261230_033611/summary.json` | 1/20 | 6 | 788.75 | 39.44 | C | 54.94 | 108.1 | 368.8 | ~605 MB |
+
+- **Highlights:** `FunctionGemma-270M` scored **`100.0`** on `T17` (`A4 S4 R4 T4`) and `90.0` on `T15`; `TOAM-100M` scored `90.0` on `T15` in `0.3s` (`71×` faster than `granite4-tiny-h` at `1/60th` peak RAM); combo lifted `T04` to `72.5` (`extracted_txt=4`) vs. `0.0` for either solo.
+- **Role takeaway:** Both tiny models excel as **fast L1 tool-dispatch / safety-gate routers** (`82–167 tok/s`, `203–402 MB` RSS), not standalone multi-step planners for the full 20-task benchmark.
+- **Schemer note:** `desertant.exe v1.5.2` (`tongue` smoke = `"en"`) executed live; Schemer `.tflite` weights load cleanly in `ai_edge_litert 2.4.0` but its tokenizer/CLI runner is not yet shipped in `v1.5.2`, so Schemer did not run live extraction.

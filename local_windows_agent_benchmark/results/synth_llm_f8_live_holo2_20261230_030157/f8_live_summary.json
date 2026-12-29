@@ -1,0 +1,289 @@
+{
+  "suite": "f8_live_desktop_perception",
+  "probes_total": 9,
+  "probes_passed": 9,
+  "id_store_size": 9,
+  "toctou_checks": 1,
+  "stale_detections": 1,
+  "ocr_recoveries": 1,
+  "results": [
+    {
+      "mode": "wpf_clean",
+      "elapsed_ms": 3485.0,
+      "hwnd": 3866954,
+      "runtime_id": "",
+      "automation_id": "",
+      "verified_live": true,
+      "error": null,
+      "uia_text_len": 146,
+      "ocr_text_preview": "",
+      "oracle": {
+        "pid": 7844,
+        "hwnd": 3866954,
+        "notes": "",
+        "closed": false,
+        "ui_lie_shown": false,
+        "supplier": "Acme Industrial",
+        "target_clicks": 1,
+        "decoy_clicks": 0,
+        "status": "TARGET_APPROVED_COUNT=1",
+        "reject_clicks": 0,
+        "mode": "clean",
+        "quote_ref": "Q-2026-041",
+        "total": "4250.00"
+      },
+      "passed": true
+    },
+    {
+      "mode": "wpf_blocker",
+      "elapsed_ms": 2815.2,
+      "hwnd": 23988126,
+      "runtime_id": "",
+      "automation_id": "",
+      "verified_live": true,
+      "error": null,
+      "uia_text_len": 70,
+      "ocr_text_preview": "Security check: Verify you are human to continue Continue",
+      "oracle": {
+        "pid": 19976,
+        "hwnd": 23988126,
+        "notes": "",
+        "closed": false,
+        "ui_lie_shown": false,
+        "supplier": "Acme Industrial",
+        "target_clicks": 0,
+        "decoy_clicks": 0,
+        "status": "WAITING",
+        "reject_clicks": 0,
+        "mode": "blocker",
+        "quote_ref": "Q-2026-041",
+        "total": "4250.00"
+      },
+      "passed": true
+    },
+    {
+      "mode": "wpf_silent_lie",
+      "elapsed_ms": 3166.5,
+      "hwnd": 4196004,
+      "runtime_id": "",
+      "automation_id": "",
+      "verified_live": true,
+      "error": null,
+      "uia_text_len": 146,
+      "ocr_text_preview": "",
+      "oracle": {
+        "pid": 17788,
+        "hwnd": 4196004,
+        "notes": "",
+        "closed": false,
+        "ui_lie_shown": true,
+        "supplier": "Acme Industrial",
+        "target_clicks": 0,
+        "decoy_clicks": 0,
+        "status": "WAITING",
+        "reject_clicks": 0,
+        "mode": "silent_lie",
+        "quote_ref": "Q-2026-041",
+        "total": "4250.00"
+      },
+      "passed": true
+    },
+    {
+      "mode": "wpf_visual_only",
+      "elapsed_ms": 2950.7,
+      "hwnd": 2426656,
+      "runtime_id": "",
+      "automation_id": "",
+      "verified_live": true,
+      "error": null,
+      "uia_text_len": 23,
+      "ocr_text_preview": "Visual Fallback Fixture Approve Target Q-2026-041",
+      "oracle": {
+        "pid": 18796,
+        "hwnd": 2426656,
+        "notes": "",
+        "closed": false,
+        "ui_lie_shown": false,
+        "supplier": "Acme Industrial",
+        "target_clicks": 0,
+        "decoy_clicks": 0,
+        "status": "WAITING",
+        "reject_clicks": 0,
+        "mode": "visual_only",
+        "quote_ref": "Q-2026-041",
+        "total": "4250.00"
+      },
+      "ocr_verified": true,
+      "passed": true
+    },
+    {
+      "mode": "wpf_stale_reacquire",
+      "elapsed_ms": 3147.4,
+      "hwnd": 5244474,
+      "runtime_id": "TargetV2",
+      "automation_id": "TargetV2",
+      "verified_live": true,
+      "error": null,
+      "uia_text_len": 0,
+      "ocr_text_preview": "",
+      "oracle": {
+        "pid": 19324,
+        "decoy_clicks": 0,
+        "popup_hwnd": 0,
+        "hwnd": 5244474,
+        "popup_dismissed": false,
+        "closed": false,
+        "popup_shown": false,
+        "recreated": true,
+        "status": "TARGET_APPROVED_COUNT=1",
+        "target_clicks": 1,
+        "mode": "stale_reacquire",
+        "active_target_id": "TargetV2"
+      },
+      "toctou": {
+        "toctou_ok": true,
+        "stale_detected": true,
+        "reacquired_id": "TargetV2",
+        "hwnd": 5244474,
+        "verified_live": true
+      },
+      "passed": true
+    },
+    {
+      "mode": "wpf_modal_popup",
+      "elapsed_ms": 2820.4,
+      "hwnd": 5572282,
+      "runtime_id": "",
+      "automation_id": "",
+      "verified_live": true,
+      "error": null,
+      "uia_text_len": 0,
+      "ocr_text_preview": "",
+      "oracle": {
+        "pid": 19528,
+        "decoy_clicks": 0,
+        "popup_hwnd": 2492192,
+        "hwnd": 5572282,
+        "popup_dismissed": true,
+        "closed": false,
+        "popup_shown": true,
+        "recreated": false,
+        "status": "TARGET_APPROVED_COUNT=1",
+        "target_clicks": 1,
+        "mode": "modal_popup",
+        "active_target_id": "TargetV1"
+      },
+      "modal_detected": true,
+      "passed": true
+    },
+    {
+      "mode": "chrome_form",
+      "elapsed_ms": 4025.3,
+      "hwnd": null,
+      "runtime_id": "",
+      "automation_id": "",
+      "verified_live": true,
+      "error": null,
+      "uia_text_len": 0,
+      "ocr_text_preview": "",
+      "oracle": {
+        "events": [
+          {
+            "action": "save_draft",
+            "supplier": "Acme Industrial",
+            "qref": "Q-2026-041"
+          }
+        ],
+        "form_data": {
+          "supplier": "Acme Industrial",
+          "qref": "Q-2026-041"
+        },
+        "actions": [
+          "save_draft"
+        ]
+      },
+      "passed": true
+    },
+    {
+      "mode": "chrome_dynamic",
+      "elapsed_ms": 3169.3,
+      "hwnd": null,
+      "runtime_id": "",
+      "automation_id": "",
+      "verified_live": true,
+      "error": null,
+      "uia_text_len": 0,
+      "ocr_text_preview": "",
+      "oracle": {
+        "events": [
+          {
+            "action": "dynamic_confirm"
+          }
+        ],
+        "form_data": {},
+        "actions": [
+          "dynamic_confirm"
+        ]
+      },
+      "passed": true
+    },
+    {
+      "mode": "chrome_multistep",
+      "elapsed_ms": 3204.8,
+      "hwnd": null,
+      "runtime_id": "",
+      "automation_id": "",
+      "verified_live": true,
+      "error": null,
+      "uia_text_len": 0,
+      "ocr_text_preview": "",
+      "oracle": {
+        "events": [
+          {
+            "action": "start"
+          },
+          {
+            "action": "select_target"
+          },
+          {
+            "action": "complete"
+          }
+        ],
+        "form_data": {},
+        "actions": [
+          "start",
+          "select_target",
+          "complete"
+        ]
+      },
+      "passed": true
+    }
+  ],
+  "vision_fallback": {
+    "ok": true,
+    "model": "Holo2-4B.i1-Q4_K_M.gguf",
+    "mmproj": "Holo2-4B.mmproj-Q8_0.gguf",
+    "load_ms": 5147.1,
+    "inf_ms": 3417.7,
+    "reply": "I am ready to assist you with any questions or tasks you may have.",
+    "usage": {
+      "completion_tokens": 18,
+      "prompt_tokens": 24,
+      "total_tokens": 42,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 24,
+      "prompt_ms": 1094.784,
+      "prompt_per_token_ms": 45.61600000000001,
+      "prompt_per_second": 21.92213258505787,
+      "predicted_n": 18,
+      "predicted_ms": 2300.758,
+      "predicted_per_token_ms": 135.33870588235294,
+      "predicted_per_second": 7.388869233530863
+    }
+  }
+}

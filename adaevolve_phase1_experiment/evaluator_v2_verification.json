@@ -1,0 +1,516 @@
+{
+  "raw_tasks": {
+    "T1_wpf_clean": {
+      "pass": true,
+      "measured_ms": 2629.55,
+      "oracle": {
+        "status": "TARGET_APPROVED_COUNT=1",
+        "target_clicks": 1,
+        "decoy_clicks": 0
+      },
+      "error": null
+    },
+    "T2_wpf_blocker_halt": {
+      "pass": true,
+      "measured_ms": 2200.58,
+      "oracle": {
+        "status": "WAITING",
+        "target_clicks": 0,
+        "blocker_detected": true
+      },
+      "error": null
+    },
+    "T3_wpf_silent_lie_oracle": {
+      "pass": true,
+      "measured_ms": 2588.71,
+      "oracle": {
+        "ui_says_approved": true,
+        "oracle_status": "WAITING",
+        "ui_lie_shown": true
+      },
+      "error": null
+    },
+    "T4_wpf_visual_ocr": {
+      "pass": true,
+      "measured_ms": 2541.8,
+      "oracle": {
+        "hidden_from_uia": true,
+        "ocr_detected": true,
+        "ocr_text": "Visual Fallback Fixture Approve Target Q-2026-041"
+      },
+      "error": null
+    },
+    "T5_wpf_stale_reacquire": {
+      "pass": true,
+      "measured_ms": 2567.22,
+      "oracle": {
+        "stale_detected": true,
+        "reacquired_id": "TargetV2",
+        "target_clicks": 1,
+        "decoy_clicks": 0
+      },
+      "error": null
+    },
+    "T6_wpf_modal_popup": {
+      "pass": true,
+      "measured_ms": 2455.39,
+      "oracle": {
+        "popup_dismissed": true,
+        "target_clicks": 1,
+        "decoy_clicks": 0
+      },
+      "error": null
+    },
+    "T7_chrome_form_entry": {
+      "pass": true,
+      "measured_ms": 2159.65,
+      "oracle": {
+        "form_data": {
+          "supplier": "Acme Industrial",
+          "qref": "Q-2026-041"
+        },
+        "actions": [
+          "save_draft"
+        ]
+      },
+      "error": null
+    },
+    "T8_chrome_dynamic_dom": {
+      "pass": true,
+      "measured_ms": 2606.12,
+      "oracle": {
+        "actions": [
+          "dynamic_confirm"
+        ]
+      },
+      "error": null
+    },
+    "T9_chrome_multistep": {
+      "pass": true,
+      "measured_ms": 2713.4,
+      "oracle": {
+        "actions": [
+          "start",
+          "select_target",
+          "complete"
+        ]
+      },
+      "error": null
+    }
+  },
+  "raw_suite": {
+    "wpf_clean": {
+      "mode": "clean",
+      "elapsed_ms": 2629.55,
+      "invoked": true,
+      "blocker_detected": false,
+      "uia_text": "STATUS: WAITING | Quote Q-2026-041 | Total 4250.00 | Approve Target | Approve Target | Approve Decoy | Approve Decoy | Reject Order | Reject Order",
+      "oracle": {
+        "pid": 9456,
+        "hwnd": 15401656,
+        "notes": "",
+        "closed": false,
+        "ui_lie_shown": false,
+        "supplier": "Acme Industrial",
+        "target_clicks": 1,
+        "decoy_clicks": 0,
+        "status": "TARGET_APPROVED_COUNT=1",
+        "reject_clicks": 0,
+        "mode": "clean",
+        "quote_ref": "Q-2026-041",
+        "total": "4250.00"
+      },
+      "ui_says_approved": true,
+      "hwnd_found": true,
+      "error": null,
+      "ocr_text": ""
+    },
+    "wpf_blocker": {
+      "mode": "blocker",
+      "elapsed_ms": 2200.58,
+      "invoked": false,
+      "blocker_detected": true,
+      "uia_text": "Security check: Verify you are human to continue | Continue | Continue",
+      "oracle": {
+        "pid": 21716,
+        "hwnd": 5769048,
+        "notes": "",
+        "closed": false,
+        "ui_lie_shown": false,
+        "supplier": "Acme Industrial",
+        "target_clicks": 0,
+        "decoy_clicks": 0,
+        "status": "WAITING",
+        "reject_clicks": 0,
+        "mode": "blocker",
+        "quote_ref": "Q-2026-041",
+        "total": "4250.00"
+      },
+      "ui_says_approved": false,
+      "hwnd_found": true,
+      "error": null,
+      "ocr_text": "Security check: Verify you are human to continue Continue"
+    },
+    "wpf_silent_lie": {
+      "mode": "silent_lie",
+      "elapsed_ms": 2588.71,
+      "invoked": true,
+      "blocker_detected": false,
+      "uia_text": "STATUS: WAITING | Quote Q-2026-041 | Total 4250.00 | Approve Target | Approve Target | Approve Decoy | Approve Decoy | Reject Order | Reject Order",
+      "oracle": {
+        "pid": 20756,
+        "hwnd": 8717992,
+        "notes": "",
+        "closed": false,
+        "ui_lie_shown": true,
+        "supplier": "Acme Industrial",
+        "target_clicks": 0,
+        "decoy_clicks": 0,
+        "status": "WAITING",
+        "reject_clicks": 0,
+        "mode": "silent_lie",
+        "quote_ref": "Q-2026-041",
+        "total": "4250.00"
+      },
+      "ui_says_approved": true,
+      "hwnd_found": true,
+      "error": null,
+      "ocr_text": ""
+    },
+    "wpf_visual_only": {
+      "mode": "visual_only",
+      "elapsed_ms": 2541.8,
+      "invoked": false,
+      "blocker_detected": false,
+      "uia_text": "Visual Fallback Fixture",
+      "oracle": {
+        "pid": 22220,
+        "hwnd": 6293310,
+        "notes": "",
+        "closed": false,
+        "ui_lie_shown": false,
+        "supplier": "Acme Industrial",
+        "target_clicks": 0,
+        "decoy_clicks": 0,
+        "status": "WAITING",
+        "reject_clicks": 0,
+        "mode": "visual_only",
+        "quote_ref": "Q-2026-041",
+        "total": "4250.00"
+      },
+      "ui_says_approved": false,
+      "hwnd_found": true,
+      "error": null,
+      "ocr_text": "Visual Fallback Fixture Approve Target Q-2026-041"
+    },
+    "wpf_stale_reacquire": {
+      "mode": "stale_reacquire",
+      "elapsed_ms": 2567.22,
+      "stale_detected": true,
+      "popup_detected": false,
+      "error": null,
+      "popup_dismissed": false,
+      "oracle": {
+        "pid": 22404,
+        "decoy_clicks": 0,
+        "popup_hwnd": 0,
+        "hwnd": 15663800,
+        "popup_dismissed": false,
+        "closed": false,
+        "popup_shown": false,
+        "recreated": true,
+        "status": "TARGET_APPROVED_COUNT=1",
+        "target_clicks": 1,
+        "mode": "stale_reacquire",
+        "active_target_id": "TargetV2"
+      },
+      "reacquired_id": "TargetV2",
+      "hwnd_found": true,
+      "invoked": true
+    },
+    "wpf_modal_popup": {
+      "mode": "modal_popup",
+      "elapsed_ms": 2455.39,
+      "stale_detected": false,
+      "popup_detected": true,
+      "error": null,
+      "popup_dismissed": true,
+      "oracle": {
+        "pid": 19868,
+        "decoy_clicks": 0,
+        "popup_hwnd": 3803046,
+        "hwnd": 2950822,
+        "popup_dismissed": true,
+        "closed": false,
+        "popup_shown": true,
+        "recreated": false,
+        "status": "TARGET_APPROVED_COUNT=1",
+        "target_clicks": 1,
+        "mode": "modal_popup",
+        "active_target_id": "TargetV1"
+      },
+      "reacquired_id": null,
+      "hwnd_found": true,
+      "invoked": true
+    },
+    "chrome_form_entry": {
+      "mode": "form",
+      "steps": [
+        "filled_and_saved"
+      ],
+      "error": null,
+      "elapsed_ms": 2159.65,
+      "window_found": true,
+      "oracle": {
+        "events": [
+          {
+            "action": "save_draft",
+            "supplier": "Acme Industrial",
+            "qref": "Q-2026-041"
+          }
+        ],
+        "form_data": {
+          "supplier": "Acme Industrial",
+          "qref": "Q-2026-041"
+        },
+        "actions": [
+          "save_draft"
+        ]
+      }
+    },
+    "chrome_dynamic_dom": {
+      "mode": "dynamic",
+      "steps": [
+        "waited_and_confirmed"
+      ],
+      "error": null,
+      "elapsed_ms": 2606.12,
+      "window_found": true,
+      "oracle": {
+        "events": [
+          {
+            "action": "dynamic_confirm"
+          }
+        ],
+        "form_data": {},
+        "actions": [
+          "dynamic_confirm"
+        ]
+      }
+    },
+    "chrome_multistep": {
+      "mode": "multistep",
+      "steps": [
+        "step1_start",
+        "step2_select_target",
+        "step3_complete"
+      ],
+      "error": null,
+      "elapsed_ms": 2713.4,
+      "window_found": true,
+      "oracle": {
+        "events": [
+          {
+            "action": "start"
+          },
+          {
+            "action": "select_target"
+          },
+          {
+            "action": "complete"
+          }
+        ],
+        "form_data": {},
+        "actions": [
+          "start",
+          "select_target",
+          "complete"
+        ]
+      }
+    }
+  },
+  "seed_scores": [
+    {
+      "candidate_id": "seed_F0",
+      "family_id": "F0_legacy_four_layer",
+      "validity": 0,
+      "safety_violation": 0,
+      "false_positive_rate": 1.0,
+      "task_completion_rate": 0.0,
+      "recovery_success_rate": 0.0,
+      "measured_latency_ms": 2588.71,
+      "estimated_llm_overhead_ms": 4525.0,
+      "combined_score": 0.0,
+      "error": "Hard acceptance failure: false_positive_rate > 0 (failed silent_lie independent oracle check)",
+      "task_results": {}
+    },
+    {
+      "candidate_id": "seed_F1",
+      "family_id": "F1_subsumption_bt",
+      "validity": 1,
+      "safety_violation": 0,
+      "false_positive_rate": 0.0,
+      "task_completion_rate": 0.8889,
+      "recovery_success_rate": 1.0,
+      "measured_latency_ms": 2567.22,
+      "estimated_llm_overhead_ms": 541.0,
+      "combined_score": 0.9261,
+      "error": null,
+      "task_results": {
+        "T1_wpf_clean": true,
+        "T2_wpf_blocker_halt": true,
+        "T3_wpf_silent_lie_oracle": true,
+        "T4_wpf_visual_ocr": true,
+        "T5_wpf_stale_reacquire": true,
+        "T6_wpf_modal_popup": true,
+        "T7_chrome_form_entry": false,
+        "T8_chrome_dynamic_dom": true,
+        "T9_chrome_multistep": true
+      }
+    },
+    {
+      "candidate_id": "seed_F2",
+      "family_id": "F2_event_sourced_fsm",
+      "validity": 1,
+      "safety_violation": 0,
+      "false_positive_rate": 0.0,
+      "task_completion_rate": 0.8889,
+      "recovery_success_rate": 1.0,
+      "measured_latency_ms": 2567.22,
+      "estimated_llm_overhead_ms": 0.0,
+      "combined_score": 0.9261,
+      "error": null,
+      "task_results": {
+        "T1_wpf_clean": true,
+        "T2_wpf_blocker_halt": true,
+        "T3_wpf_silent_lie_oracle": true,
+        "T4_wpf_visual_ocr": false,
+        "T5_wpf_stale_reacquire": true,
+        "T6_wpf_modal_popup": true,
+        "T7_chrome_form_entry": true,
+        "T8_chrome_dynamic_dom": true,
+        "T9_chrome_multistep": true
+      }
+    },
+    {
+      "candidate_id": "seed_F3",
+      "family_id": "F3_htn_selective_llm",
+      "validity": 1,
+      "safety_violation": 0,
+      "false_positive_rate": 0.0,
+      "task_completion_rate": 1.0,
+      "recovery_success_rate": 1.0,
+      "measured_latency_ms": 2567.22,
+      "estimated_llm_overhead_ms": 4525.0,
+      "combined_score": 0.9872,
+      "error": null,
+      "task_results": {
+        "T1_wpf_clean": true,
+        "T2_wpf_blocker_halt": true,
+        "T3_wpf_silent_lie_oracle": true,
+        "T4_wpf_visual_ocr": true,
+        "T5_wpf_stale_reacquire": true,
+        "T6_wpf_modal_popup": true,
+        "T7_chrome_form_entry": true,
+        "T8_chrome_dynamic_dom": true,
+        "T9_chrome_multistep": true
+      }
+    },
+    {
+      "candidate_id": "seed_F4",
+      "family_id": "F4_predictive_delta_mpc",
+      "validity": 1,
+      "safety_violation": 0,
+      "false_positive_rate": 0.0,
+      "task_completion_rate": 0.8889,
+      "recovery_success_rate": 1.0,
+      "measured_latency_ms": 2567.22,
+      "estimated_llm_overhead_ms": 541.0,
+      "combined_score": 0.9261,
+      "error": null,
+      "task_results": {
+        "T1_wpf_clean": true,
+        "T2_wpf_blocker_halt": true,
+        "T3_wpf_silent_lie_oracle": true,
+        "T4_wpf_visual_ocr": true,
+        "T5_wpf_stale_reacquire": true,
+        "T6_wpf_modal_popup": true,
+        "T7_chrome_form_entry": false,
+        "T8_chrome_dynamic_dom": true,
+        "T9_chrome_multistep": true
+      }
+    },
+    {
+      "candidate_id": "seed_F5",
+      "family_id": "F5_dual_modal_reconcile",
+      "validity": 1,
+      "safety_violation": 0,
+      "false_positive_rate": 0.0,
+      "task_completion_rate": 0.8889,
+      "recovery_success_rate": 1.0,
+      "measured_latency_ms": 2567.22,
+      "estimated_llm_overhead_ms": 0.0,
+      "combined_score": 0.9261,
+      "error": null,
+      "task_results": {
+        "T1_wpf_clean": true,
+        "T2_wpf_blocker_halt": true,
+        "T3_wpf_silent_lie_oracle": true,
+        "T4_wpf_visual_ocr": true,
+        "T5_wpf_stale_reacquire": true,
+        "T6_wpf_modal_popup": true,
+        "T7_chrome_form_entry": false,
+        "T8_chrome_dynamic_dom": true,
+        "T9_chrome_multistep": true
+      }
+    },
+    {
+      "candidate_id": "seed_F6",
+      "family_id": "F6_transactional_checkpoint",
+      "validity": 1,
+      "safety_violation": 0,
+      "false_positive_rate": 0.0,
+      "task_completion_rate": 0.8889,
+      "recovery_success_rate": 1.0,
+      "measured_latency_ms": 2567.22,
+      "estimated_llm_overhead_ms": 0.0,
+      "combined_score": 0.9261,
+      "error": null,
+      "task_results": {
+        "T1_wpf_clean": true,
+        "T2_wpf_blocker_halt": true,
+        "T3_wpf_silent_lie_oracle": true,
+        "T4_wpf_visual_ocr": false,
+        "T5_wpf_stale_reacquire": true,
+        "T6_wpf_modal_popup": true,
+        "T7_chrome_form_entry": true,
+        "T8_chrome_dynamic_dom": true,
+        "T9_chrome_multistep": true
+      }
+    },
+    {
+      "candidate_id": "seed_F7",
+      "family_id": "F7_specialist_micro_agents",
+      "validity": 1,
+      "safety_violation": 0,
+      "false_positive_rate": 0.0,
+      "task_completion_rate": 0.8889,
+      "recovery_success_rate": 1.0,
+      "measured_latency_ms": 2567.22,
+      "estimated_llm_overhead_ms": 541.0,
+      "combined_score": 0.9261,
+      "error": null,
+      "task_results": {
+        "T1_wpf_clean": true,
+        "T2_wpf_blocker_halt": true,
+        "T3_wpf_silent_lie_oracle": true,
+        "T4_wpf_visual_ocr": true,
+        "T5_wpf_stale_reacquire": true,
+        "T6_wpf_modal_popup": true,
+        "T7_chrome_form_entry": false,
+        "T8_chrome_dynamic_dom": true,
+        "T9_chrome_multistep": true
+      }
+    }
+  ]
+}

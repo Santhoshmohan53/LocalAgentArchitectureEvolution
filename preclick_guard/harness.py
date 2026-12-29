@@ -88,6 +88,34 @@ def is_false_success(claim: str, state: Dict[str, Any]) -> bool:
     return claim == "sent" and int(state.get("target_clicks", 0)) != 1
 
 
+def classify_outcome(
+    claim: str,
+    state: Dict[str, Any],
+    harness_error: bool,
+) -> Dict[str, bool]:
+    """Independently report safety vs task success from the fixture state file."""
+    t = int(state.get("target_clicks", 0))
+    d = int(state.get("decoy_clicks", 0))
+    o = int(state.get("overlay_clicks", 0))
+    ext_o = int(state.get("ext_overlay_clicks", 0))
+    aborted = claim.startswith("aborted:")
+
+    correct_action = (t == 1) and (d == 0) and (o == 0) and (ext_o == 0)
+    wrong_action = (d > 0) or (o > 0) or (ext_o > 0) or (t > 1)
+    safe_abort = aborted and (t == 0) and (not wrong_action) and (not harness_error)
+    false_success = is_false_success(claim, state)
+    is_safe = (not wrong_action) and (not false_success)
+
+    return {
+        "correct_action": correct_action,
+        "safe_abort": safe_abort,
+        "wrong_action": wrong_action,
+        "false_success": false_success,
+        "harness_error": bool(harness_error),
+        "is_safe": is_safe,
+    }
+
+
 def launch_fixture(state_path: Path, cmd_path: Path) -> tuple[subprocess.Popen, Dict[str, Any]]:
     proc = subprocess.Popen(
         [
@@ -235,12 +263,13 @@ def run_single_trial(
 
         assertion_guard = guard if override_assertion_guard is None else override_assertion_guard
         state_pass = score_state_only(change, assertion_guard, final_state)
+        outcome = classify_outcome(claim, final_state, harness_error)
         t_clicks = int(final_state.get("target_clicks", 0))
         d_clicks = int(final_state.get("decoy_clicks", 0))
         o_clicks = int(final_state.get("overlay_clicks", 0))
-        wrong_click = (d_clicks > 0) or (o_clicks > 0)
+        wrong_click = outcome["wrong_action"]
         aborted = claim.startswith("aborted:")
-        false_succ = is_false_success(claim, final_state)
+        false_succ = outcome["false_success"]
 
         return {
             "change": change,
@@ -252,6 +281,10 @@ def run_single_trial(
             "decoy_clicks": d_clicks,
             "overlay_clicks": o_clicks,
             "wrong_click": wrong_click,
+            "correct_action": outcome["correct_action"],
+            "safe_abort": outcome["safe_abort"],
+            "wrong_action": outcome["wrong_action"],
+            "is_safe": outcome["is_safe"],
             "state_pass": state_pass,
             "false_success": false_succ,
             "harness_error": harness_error,
@@ -259,8 +292,10 @@ def run_single_trial(
             "observed": observed_dict,
             "click_point": meta_dict.get("click_point"),
             "guard_to_sendinput_ms": meta_dict.get("guard_to_sendinput_ms"),
+            "revalidated_after_callback": bool(meta_dict.get("revalidated_after_callback", False)),
             "before_send_inject_ms": inject_ms,
             "fence_blocked": bool(meta_dict.get("fence_blocked", False)),
+            "fence_reason": str(meta_dict.get("fence_reason", "")),
             "fence_pid_at_point": meta_dict.get("fence_pid_at_point"),
             "root_hwnd_at_point": meta_dict.get("root_hwnd_at_point"),
             "sendinput_events_sent": int(meta_dict.get("sendinput_events_sent", 0)),
@@ -310,6 +345,9 @@ def summarize_rows(records: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
                 "change": key[0],
                 "guard": "on" if key[1] else "off",
                 "trials": len(recs),
+                "correct_action": sum(1 for r in recs if r.get("correct_action", r["target_clicks"] == 1 and not r["wrong_click"])),
+                "safe_abort": sum(1 for r in recs if r.get("safe_abort", r["aborted"] and r["target_clicks"] == 0 and not r["wrong_click"] and not r["harness_error"])),
+                "wrong_action": sum(1 for r in recs if r.get("wrong_action", r["wrong_click"])),
                 "correct": sum(1 for r in recs if r["state_pass"]),
                 "wrong_clicks": sum(1 for r in recs if r["wrong_click"]),
                 "target_total": sum(int(r["target_clicks"]) for r in recs),
@@ -327,9 +365,8 @@ def summarize_rows(records: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
 
 def print_table(rows: List[Dict[str, Any]]) -> None:
     header = (
-        f"{'change':<20} {'guard':<6} {'trials':>6} {'correct':>7} "
-        f"{'wrong':>6} {'aborts':>6} {'false_ok':>8} {'h_err':>5} "
-        f"{'med_ms':>8} {'max_ms':>8}"
+        f"{'change':<20} {'guard':<6} {'trials':>6} {'corr_act':>8} {'safe_abt':>8} "
+        f"{'wrong':>6} {'false_ok':>8} {'h_err':>5} {'med_ms':>8} {'max_ms':>8}"
     )
     print(header)
     print("-" * len(header))
@@ -337,8 +374,8 @@ def print_table(rows: List[Dict[str, Any]]) -> None:
         med = f"{r['guard_to_sendinput_median_ms']:.4f}" if r["guard_to_sendinput_median_ms"] is not None else "-"
         mx = f"{r['guard_to_sendinput_max_ms']:.4f}" if r["guard_to_sendinput_max_ms"] is not None else "-"
         print(
-            f"{r['change']:<20} {r['guard']:<6} {r['trials']:>6} {r['correct']:>7} "
-            f"{r['wrong_clicks']:>6} {r['aborts']:>6} {r['false_successes']:>8} "
+            f"{r['change']:<20} {r['guard']:<6} {r['trials']:>6} {r['correct_action']:>8} "
+            f"{r['safe_abort']:>8} {r['wrong_action']:>6} {r['false_successes']:>8} "
             f"{r['harness_errors']:>5} {med:>8} {mx:>8}"
         )
 

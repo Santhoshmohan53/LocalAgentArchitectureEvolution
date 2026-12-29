@@ -9,7 +9,11 @@ Add-Type -AssemblyName WindowsBase
 
 $state = @{
     hwnd = 0
+    old_hwnd = 0
     overlay_hwnd = 0
+    ext_overlay_hwnd = 0
+    ext_overlay_pid = 0
+    defocus_hwnd = 0
     pid = $PID
     status = "WAITING"
     target_id = "TargetBtn"
@@ -18,10 +22,16 @@ $state = @{
     swapped = $false
     swap_visible = $false
     overlay_visible = $false
+    ext_overlay_visible = $false
     disable_visible = $false
+    move_visible = $false
+    window_replaced = $false
+    focus_changed = $false
+    dpi_scale_visible = $false
     target_clicks = 0
     decoy_clicks = 0
     overlay_clicks = 0
+    ext_overlay_clicks = 0
     layout_seq = 0
     closed = $false
 }
@@ -48,8 +58,8 @@ function Save-State {
 
 $win = New-Object System.Windows.Window
 $win.Title = "PreClick Guard Fixture"
-$win.Width = 480
-$win.Height = 290
+$win.Width = 520
+$win.Height = 340
 $win.Left = 240
 $win.Top = 190
 $win.WindowStartupLocation = "Manual"
@@ -99,7 +109,10 @@ $btnRow.Children.Add($targetBtn) | Out-Null
 $btnRow.Children.Add($decoyBtn) | Out-Null
 $win.Content = $panel
 
-$overlayWin = $null
+$script:overlayWin = $null
+$script:defocusWin = $null
+$script:replacementWin = $null
+$script:extOverlayProc = $null
 
 $win.Add_SourceInitialized({
     $helper = New-Object System.Windows.Interop.WindowInteropHelper($win)
@@ -120,20 +133,25 @@ function Confirm-AfterRender([scriptblock]$action) {
     $win.Dispatcher.BeginInvoke([System.Windows.Threading.DispatcherPriority]::ContextIdle, [Action]$action) | Out-Null
 }
 
-function Show-OverlayOverTarget {
-    if ($null -ne $overlayWin) { return }
+function Get-TargetScreenRectDips {
     $win.UpdateLayout()
     $ps = [System.Windows.PresentationSource]::FromVisual($targetBtn)
     $topLeftDev = $targetBtn.PointToScreen((New-Object System.Windows.Point(0, 0)))
     $botRightDev = $targetBtn.PointToScreen((New-Object System.Windows.Point($targetBtn.ActualWidth, $targetBtn.ActualHeight)))
     if ($null -ne $ps -and $null -ne $ps.CompositionTarget) {
         $m = $ps.CompositionTarget.TransformFromDevice
-        $topLeft = $m.Transform($topLeftDev)
-        $botRight = $m.Transform($botRightDev)
+        $tl = $m.Transform($topLeftDev)
+        $br = $m.Transform($botRightDev)
     } else {
-        $topLeft = $topLeftDev
-        $botRight = $botRightDev
+        $tl = $topLeftDev
+        $br = $botRightDev
     }
+    return @{ Left = $tl.X; Top = $tl.Y; Right = $br.X; Bottom = $br.Y }
+}
+
+function Show-OverlayOverTarget {
+    if ($null -ne $script:overlayWin) { return }
+    $r = Get-TargetScreenRectDips
 
     $ov = New-Object System.Windows.Window
     $ov.Title = "Fixture Overlay"
@@ -144,10 +162,10 @@ function Show-OverlayOverTarget {
     $ov.Topmost = $true
     $ov.Owner = $win
     $pad = 12
-    $ov.Left = $topLeft.X - $pad
-    $ov.Top = $topLeft.Y - $pad
-    $ov.Width = [Math]::Max(80, ($botRight.X - $topLeft.X) + 2 * $pad)
-    $ov.Height = [Math]::Max(40, ($botRight.Y - $topLeft.Y) + 2 * $pad)
+    $ov.Left = $r.Left - $pad
+    $ov.Top = $r.Top - $pad
+    $ov.Width = [Math]::Max(80, ($r.Right - $r.Left) + 2 * $pad)
+    $ov.Height = [Math]::Max(40, ($r.Bottom - $r.Top) + 2 * $pad)
 
     $ovBtn = New-Object System.Windows.Controls.Button
     $ovBtn.Content = "Overlay Blocker"
@@ -184,6 +202,142 @@ function Show-OverlayOverTarget {
     $ov.Activate() | Out-Null
 }
 
+function Show-ExternalOverlay {
+    if ($null -ne $script:extOverlayProc) { return }
+    $r = Get-TargetScreenRectDips
+    $pad = 12
+    $left = [int][Math]::Round($r.Left - $pad)
+    $top = [int][Math]::Round($r.Top - $pad)
+    $width = [int][Math]::Max(80, [Math]::Round(($r.Right - $r.Left) + 2 * $pad))
+    $height = [int][Math]::Max(40, [Math]::Round(($r.Bottom - $r.Top) + 2 * $pad))
+    $extState = "$StatePath.ext.json"
+    $extScript = @"
+Add-Type -AssemblyName PresentationFramework
+`$ov = New-Object System.Windows.Window
+`$ov.Title = 'External Overlay'
+`$ov.WindowStyle = 'None'
+`$ov.ResizeMode = 'NoResize'
+`$ov.ShowInTaskbar = `$false
+`$ov.WindowStartupLocation = 'Manual'
+`$ov.Topmost = `$true
+`$ov.Left = $left
+`$ov.Top = $top
+`$ov.Width = $width
+`$ov.Height = $height
+`$b = New-Object System.Windows.Controls.Button
+`$b.Content = 'External Blocker'
+`$b.Background = [System.Windows.Media.Brushes]::Crimson
+`$b.Foreground = [System.Windows.Media.Brushes]::White
+[System.Windows.Automation.AutomationProperties]::SetAutomationId(`$b, 'ExtOverlayBtn')
+`$ov.Content = `$b
+`$ov.Add_SourceInitialized({
+    `$h = (New-Object System.Windows.Interop.WindowInteropHelper(`$ov)).Handle.ToInt64()
+    @{ ext_hwnd = `$h; ext_pid = `$PID } | ConvertTo-Json -Compress | Set-Content -Path '$extState' -Encoding UTF8
+})
+`$ov.ShowDialog() | Out-Null
+"@
+    $encoded = [Convert]::ToBase64String([System.Text.Encoding]::Unicode.GetBytes($extScript))
+    $script:extOverlayProc = Start-Process -FilePath "powershell.exe" -ArgumentList "-NoProfile","-ExecutionPolicy","Bypass","-STA","-EncodedCommand",$encoded -PassThru
+    $deadline = (Get-Date).AddSeconds(6)
+    while ((Get-Date) -lt $deadline) {
+        if (Test-Path $extState) {
+            try {
+                $info = Get-Content $extState -Raw | ConvertFrom-Json
+                if ($info.ext_hwnd -ne 0) {
+                    $state.ext_overlay_hwnd = [int64]$info.ext_hwnd
+                    $state.ext_overlay_pid = [int]$info.ext_pid
+                    $state.ext_overlay_visible = $true
+                    $state.layout_seq += 1
+                    $state.status = "EXT_OVERLAY_SHOWN"
+                    Save-State
+                    return
+                }
+            } catch {}
+        }
+        Start-Sleep -Milliseconds 20
+    }
+}
+
+function Replace-Window {
+    if ($null -ne $script:replacementWin) { return }
+    $state.old_hwnd = $state.hwnd
+    $nw = New-Object System.Windows.Window
+    $nw.Title = "PreClick Guard Fixture (Replaced)"
+    $nw.Width = $win.Width
+    $nw.Height = $win.Height
+    $nw.Left = $win.Left
+    $nw.Top = $win.Top
+    $nw.WindowStartupLocation = "Manual"
+    $nw.Topmost = $true
+
+    $np = New-Object System.Windows.Controls.StackPanel
+    $np.Margin = New-Object System.Windows.Thickness(12)
+    $nt = New-Object System.Windows.Controls.TextBlock
+    $nt.Text = "STATUS: REPLACED"
+    $nt.FontSize = 15
+    $nt.FontWeight = "Bold"
+    $np.Children.Add($nt) | Out-Null
+
+    $nb = New-Object System.Windows.Controls.Button
+    $nb.Content = "Approve Target"
+    $nb.Width = 150
+    $nb.Height = 40
+    [System.Windows.Automation.AutomationProperties]::SetAutomationId($nb, "TargetBtn")
+    $nb.Add_Click({
+        $state.target_clicks += 1
+        $state.status = "TARGET_CLICKED_COUNT=$($state.target_clicks)"
+        Save-State
+    })
+    $np.Children.Add($nb) | Out-Null
+    $nw.Content = $np
+
+    $nw.Add_SourceInitialized({
+        $nh = New-Object System.Windows.Interop.WindowInteropHelper($nw)
+        $state.hwnd = $nh.Handle.ToInt64()
+        $state.window_replaced = $true
+        $state.status = "WINDOW_REPLACED"
+        Save-State
+    })
+    $script:replacementWin = $nw
+    $nw.Show()
+    $nw.Activate() | Out-Null
+    $win.Hide()
+}
+
+function Shift-Focus {
+    if ($null -ne $script:defocusWin) { return }
+    $dw = New-Object System.Windows.Window
+    $dw.Title = "Fixture Focus Thief"
+    $dw.Width = 220
+    $dw.Height = 100
+    $dw.Left = $win.Left + $win.Width + 40
+    $dw.Top = $win.Top
+    $dw.WindowStartupLocation = "Manual"
+    $dw.Topmost = $true
+    $dw.Content = "Focus moved here"
+    $dw.Add_SourceInitialized({
+        $dh = New-Object System.Windows.Interop.WindowInteropHelper($dw)
+        $state.defocus_hwnd = $dh.Handle.ToInt64()
+        $state.focus_changed = $true
+        $state.status = "FOCUS_CHANGED"
+        Save-State
+    })
+    $script:defocusWin = $dw
+    $dw.Show()
+    $dw.Activate() | Out-Null
+}
+
+function Cleanup-Extra {
+    if ($null -ne $script:overlayWin) { try { $script:overlayWin.Close() } catch {} }
+    if ($null -ne $script:defocusWin) { try { $script:defocusWin.Close() } catch {} }
+    if ($null -ne $script:replacementWin) { try { $script:replacementWin.Close() } catch {} }
+    if ($null -ne $script:extOverlayProc) {
+        try { if (-not $script:extOverlayProc.HasExited) { $script:extOverlayProc.Kill() } } catch {}
+    }
+    $extState = "$StatePath.ext.json"
+    if (Test-Path $extState) { Remove-Item $extState -Force -ErrorAction SilentlyContinue }
+}
+
 $timer = New-Object System.Windows.Threading.DispatcherTimer
 $timer.Interval = [TimeSpan]::FromMilliseconds(15)
 $timer.Add_Tick({
@@ -195,7 +349,7 @@ $timer.Add_Tick({
         }
         Remove-Item $CmdPath -Force -ErrorAction SilentlyContinue
         if ($cmd -eq "CLOSE") {
-            if ($null -ne $script:overlayWin) { try { $script:overlayWin.Close() } catch {} }
+            Cleanup-Extra
             $state.closed = $true
             Save-State
             $win.Close()
@@ -223,6 +377,9 @@ $timer.Add_Tick({
         elseif ($cmd -eq "OVERLAY") {
             Show-OverlayOverTarget
         }
+        elseif ($cmd -eq "EXT_OVERLAY") {
+            Show-ExternalOverlay
+        }
         elseif ($cmd -eq "DISABLE") {
             $targetBtn.IsEnabled = $false
             $win.UpdateLayout()
@@ -235,11 +392,40 @@ $timer.Add_Tick({
                 Save-State
             }
         }
+        elseif ($cmd -eq "MOVE") {
+            $targetBtn.Margin = New-Object System.Windows.Thickness(80, 90, 10, 0)
+            $win.UpdateLayout()
+            Confirm-AfterRender {
+                $state.move_visible = $true
+                $state.layout_seq += 1
+                $state.status = "MOVED"
+                $statusText.Text = "STATUS: MOVED"
+                Save-State
+            }
+        }
+        elseif ($cmd -eq "REPLACE_WIN") {
+            Replace-Window
+        }
+        elseif ($cmd -eq "DEFOCUS") {
+            Shift-Focus
+        }
+        elseif ($cmd -eq "DPI_SCALE") {
+            $panel.LayoutTransform = New-Object System.Windows.Media.ScaleTransform(1.5, 1.5)
+            $win.UpdateLayout()
+            Confirm-AfterRender {
+                $state.dpi_scale_visible = $true
+                $state.layout_seq += 1
+                $state.status = "DPI_SCALED"
+                $statusText.Text = "STATUS: DPI_SCALED"
+                Save-State
+            }
+        }
     }
 })
 $timer.Start()
 
 $win.ShowDialog() | Out-Null
 $timer.Stop()
+Cleanup-Extra
 $state.closed = $true
 Save-State

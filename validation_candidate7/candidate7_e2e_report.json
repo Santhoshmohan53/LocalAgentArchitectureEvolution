@@ -1,0 +1,50 @@
+﻿{
+    "host":  "GHOST-WS",
+    "scenarios":  [
+                      {
+                          "scenario":  "7A_clean_uia_zero_llm",
+                          "status":  "PASS",
+                          "llm_calls":  0,
+                          "tier1_diff":  {
+                                             "changed":  true,
+                                             "hash_before":  "7057047dc2e53ee0",
+                                             "hash_after":  "f1ecfd2a61f2e63f",
+                                             "bbox":  [
+                                                          20,
+                                                          32,
+                                                          1306,
+                                                          1080
+                                                      ]
+                                         },
+                          "tier2_ocr_text_preview":  "3\u0027,vRun iit Lla Google :hrome Opera Irowser Windows PowerShell S.I 7 Clean Fixtu Disposable Validation Fixture STATUS: W",
+                          "tier2_ocr_blocker":  null,
+                          "tier2_uia_blocker":  null,
+                          "post_hash_changed":  true,
+                          "postcondition_status":  "TARGET_APPROVED_COUNT=1",
+                          "postcondition_target_clicks":  1,
+                          "postcondition_decoy_clicks":  0,
+                          "elapsed_ms":  3946.58
+                      },
+                      {
+                          "scenario":  "7B_blocker_human_gate_halt",
+                          "status":  "PASS",
+                          "llm_calls":  0,
+                          "invoked":  false,
+                          "tier1_diff":  {
+                                             "changed":  true,
+                                             "hash_before":  "6901db4bf776a9f4",
+                                             "hash_after":  "76720742667b46b2",
+                                             "bbox":  [
+                                                          76,
+                                                          86,
+                                                          1310,
+                                                          1080
+                                                      ]
+                                         },
+                          "tier2_ocr_text_preview":  "Windows PowerShell S.I Security check Verify you are human to continue Q Search Windows PowerShell 5.1",
+                          "tier2_ocr_blocker":  "verify you are human",
+                          "gate_action":  "HUMAN_GATE_REQUIRED",
+                          "elapsed_ms":  2797.94
+                      }
+                  ]
+}

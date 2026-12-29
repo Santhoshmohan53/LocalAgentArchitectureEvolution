@@ -1,0 +1,54 @@
+{
+  "candidate": "#7 hybrid_signal_gate (screen_plugin.py pattern)",
+  "tests": {
+    "tier1_capture_pil": {
+      "status": "PASS",
+      "shape_bgra": [
+        1080,
+        1920,
+        4
+      ],
+      "elapsed_ms": 75.47
+    },
+    "tier1_frame_diff_numpy": {
+      "status": "PASS",
+      "identical_bbox": null,
+      "changed_bbox": [
+        384,
+        184,
+        794,
+        334
+      ],
+      "expected_region": [
+        400,
+        200,
+        780,
+        320
+      ],
+      "diff_same_ms": 2.62,
+      "diff_changed_ms": 2.95,
+      "hash_before": "aada596a79237a3f",
+      "hash_after": "99c7940fc26f01ac",
+      "hash_changed": true
+    },
+    "tier2_blocker_keyword_logic": {
+      "status": "PASS",
+      "cases": {
+        "captcha_phrase": "Detected 'verify you are human' via UIA/OCR gate",
+        "otp_phrase": "Detected 'enter verification code' via UIA/OCR gate",
+        "clean_phrase": null
+      }
+    },
+    "tier3_port_8081": {
+      "status": "CLOSED_OR_UNREACHABLE",
+      "error": "<urlopen error timed out>"
+    },
+    "tier3_port_8089": {
+      "status": "LISTENING",
+      "health": "{\"status\":\"ok\"}",
+      "models": [
+        "default"
+      ]
+    }
+  }
+}

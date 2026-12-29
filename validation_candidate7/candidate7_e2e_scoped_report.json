@@ -1,0 +1,68 @@
+﻿{
+    "host":  "GHOST-WS",
+    "mode":  "window_scoped_capture_and_diff",
+    "scenarios":  [
+                      {
+                          "scenario":  "7A_scoped_clean_uia_zero_llm",
+                          "status":  "PASS",
+                          "llm_calls":  0,
+                          "window_capture":  {
+                                                 "width":  476,
+                                                 "height":  288,
+                                                 "area_px":  137088,
+                                                 "rect":  [
+                                                              220,
+                                                              220,
+                                                              696,
+                                                              508
+                                                          ],
+                                                 "capture_ms":  51.44
+                                             },
+                          "tier2_ocr_ms":  78.87,
+                          "tier2_ocr_text":  "Disposable Validation Fixture STATUS: WAITING Approve Target Reject Order Reset State Approve Decoy Cancel Action",
+                          "tier2_ocr_blocker":  null,
+                          "tier2_uia_blocker":  null,
+                          "post_diff":  {
+                                            "changed":  true,
+                                            "hash_before":  "cdab790622a713b3",
+                                            "hash_after":  "84f48d1f8f54d6d9",
+                                            "bbox":  [
+                                                         72,
+                                                         76,
+                                                         310,
+                                                         116
+                                                     ]
+                                        },
+                          "post_diff_area_px":  9520,
+                          "post_crop_ocr_text":  "S: TARGET APPROVED COUNT-I",
+                          "post_crop_ocr_ms":  5.39,
+                          "postcondition_status":  "TARGET_APPROVED_COUNT=1",
+                          "postcondition_target_clicks":  1,
+                          "postcondition_decoy_clicks":  0,
+                          "elapsed_ms":  2947.51
+                      },
+                      {
+                          "scenario":  "7B_scoped_blocker_human_gate_halt",
+                          "status":  "PASS",
+                          "llm_calls":  0,
+                          "invoked":  false,
+                          "window_capture":  {
+                                                 "width":  460,
+                                                 "height":  180,
+                                                 "area_px":  82800,
+                                                 "rect":  [
+                                                              200,
+                                                              200,
+                                                              660,
+                                                              380
+                                                          ],
+                                                 "capture_ms":  14.54
+                                             },
+                          "tier2_ocr_ms":  7.44,
+                          "tier2_ocr_text":  "Security check Verify you are human to continue",
+                          "tier2_ocr_blocker":  "verify you are human",
+                          "gate_action":  "HUMAN_GATE_REQUIRED",
+                          "elapsed_ms":  1834.11
+                      }
+                  ]
+}

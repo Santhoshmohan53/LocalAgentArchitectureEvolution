@@ -1,0 +1,56 @@
+{
+  "host": "GHOST-WS",
+  "os": "Windows 11 build 10.0.26200",
+  "date": "2026-12-29",
+  "stage": "Stage 2 capability validation",
+  "windows_ocr": {
+    "status": "PASS",
+    "engine": "Windows.Media.Ocr",
+    "language": "en-US",
+    "engine_initialization_ms": 6.63,
+    "test_matrix": [
+      {"case": "large_high_contrast", "expected_lines": 3, "all_lines_exact_match": true, "recognition_ms": [17.30, 10.24, 10.38, 10.35], "median_ms": 10.35},
+      {"case": "medium_text", "expected_lines": 3, "all_lines_exact_match": true, "recognition_ms": [7.07, 6.93, 7.14, 6.94], "median_ms": 6.94},
+      {"case": "gray_background", "expected_lines": 3, "all_lines_exact_match": true, "recognition_ms": [12.97, 8.19, 8.30, 8.14], "median_ms": 8.19}
+    ],
+    "total_expected_lines": 9,
+    "total_exact_matches": 9,
+    "implementation_note": "PowerShell WinRT StorageFile.OpenAsync generic interop failed; using InMemoryRandomAccessStream + DataWriter worked. No package installation or network service was used."
+  },
+  "browser_uia_invoke": {"status": "PASS", "trials": 3, "passed": 3, "button_pattern": "InvokePattern", "independent_status_postcondition": true, "isolated_chrome_profiles": true},
+  "human_approved_input_fallback": {"status": "PASS", "trials": 1, "method": "UIA bounding rectangle + SetCursorPos + mouse_event", "independent_page_status_postcondition": true, "isolated_chrome_profile": true},
+  "four_layer_vertical_slice": {
+    "status": "PASS", "trials": 3, "passed": 3,
+    "layers": {
+      "perception": "Read quote reference and total from Chrome UIA tree",
+      "reasoning": "Deterministic exact-reference selection; selected Approve Q-2026-041 and ignored Reject Q-2026-041",
+      "actuation": "UIA InvokePattern",
+      "verification": "Re-read independent page status and require APPROVED Q-2026-041"
+    },
+    "latency_ms": [373.09, 314.07, 307.91],
+    "median_latency_ms": 314.07,
+    "llm_used": false,
+    "external_sites_or_accounts_touched": false
+  },
+  "provider_variance": {
+    "winforms_fixture": "Earlier InvokePattern attempt returned Unsupported Pattern; WinForms controls appeared as Pane wrappers without usable patterns in this probe.",
+    "chromium_fixture": "Chrome page button exposed InvokePattern and passed 3/3.",
+    "value_pattern": "Not yet validated",
+    "toggle_pattern": "Not yet validated"
+  },
+  "safety": {
+    "normal_chrome_session_modified": false,
+    "real_desktop_business_actions": false,
+    "temporary_profiles_and_fixtures_removed": true,
+    "packages_installed": false,
+    "existing_agent_or_memory_engine_modified": false
+  },
+  "not_proven": [
+    "Authenticated real-world websites or complex SPAs",
+    "General-purpose browser task success",
+    "UIA ValuePattern and TogglePattern across applications",
+    "Dynamic LLM escalation and model routing",
+    "Long-running UIA event subscriptions and semantic delta quality",
+    "Architecture ranking across the 160 statically coherent genomes"
+  ]
+}

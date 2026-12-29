@@ -74,3 +74,42 @@ A read-only Chrome UI Automation probe was run against the user's existing Chrom
 **Interpretation:** Chromium can expose page content to external UIA clients without Playwright/CDP when renderer accessibility is forced at browser launch. The minimal tested switch was --force-renderer-accessibility; UiaProvider alone did not enable content exposure. This is a promising browser-read path, but it is not yet validated against authenticated SPAs, complex portals, CAPTCHA flows, or site-specific restrictions. It also proves reading only, not clicking or typing.
 
 **Next validation:** test the same UIA extraction against a normal public web page and one representative SPA in a disposable profile; compare completeness, latency, and stale-node behavior. Keep the current logged-in Chrome untouched until that evidence exists.
+
+## Stage 2 — OCR, actuation and four-layer vertical slice — 2026-12-29
+
+**Windows OCR**
+- Windows.Media.Ocr initialized with en-US in 6.63 ms.
+- Three synthetic image conditions were tested: large high-contrast, medium-size text, and gray background.
+- All 9 expected lines were recovered exactly (3/3 per image).
+- Warm median recognition latency: 10.35 ms, 6.94 ms, and 8.19 ms respectively.
+- No external OCR package, network service, or model was used. The working path used an in-memory WinRT stream; PowerShell's StorageFile.OpenAsync generic interop path did not marshal correctly.
+
+**Browser UIA actuation**
+- Chromium page button InvokePattern was discovered and invoked successfully in 3/3 isolated-profile trials.
+- The independent page status changed from WAITING to INVOKE_TRIAL_PASS in every trial.
+- A separate user-authorized SendInput fallback test also passed: UIA supplied the button's bounding rectangle, Windows mouse input clicked the button, and the page status changed to SENDINPUT_CLICK_VERIFIED.
+- Earlier WinForms UIA actuation did not work: controls appeared as Pane wrappers and InvokePattern returned Unsupported Pattern. This demonstrates provider-specific behavior; UIA patterns cannot be assumed available on every application.
+
+**Four-layer end-to-end vertical slice**
+- 3/3 isolated Chrome trials passed.
+- Perception: read supplier, quote reference and total from the Chrome UIA tree.
+- Reasoning/routing: deterministic exact-reference policy selected Approve Q-2026-041 and rejected the decoy Reject action.
+- Actuation: invoke the UIA button.
+- Verification: independently re-read page status and require APPROVED Q-2026-041.
+- End-to-end median latency: 314.07 ms (373.09 / 314.07 / 307.91 ms).
+- No LLM was used. This is intentional: the deterministic baseline should handle known, structured actions without model latency or hallucination.
+
+**What this establishes**
+- We now have an executable four-layer browser task path in a controlled fixture, not merely four separate capability demos.
+- UIA is a viable semantic perception and browser actuation route when the Chromium accessibility provider is enabled.
+- Windows OCR is a working visual fallback on synthetic images.
+- SendInput is a viable bounded fallback when a UIA action pattern is absent, provided the action is explicitly authorized and the target is independently verified.
+
+**Still unproven**
+- Authenticated portals, complex SPAs, dynamic page updates, stale UIA elements and real-world site policies.
+- UIA ValuePattern and TogglePattern across application providers.
+- Long-running UIA event subscriptions producing useful semantic deltas.
+- Dynamic model escalation / MiniCPM integration.
+- Comparative performance ranking of the 160 statically coherent architecture candidates.
+
+Full machine-readable evidence: stage2_capability_report.json.

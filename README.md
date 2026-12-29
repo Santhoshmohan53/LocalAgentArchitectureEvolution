@@ -36,3 +36,7 @@ Run the event observer with:
     py -3 win_event_probe.py
 
 win_event_probe.py is a 9-second, dependency-free Win32 window-event probe. See win_event_probe_report.json and browser_uia_probe_report.json for measured limitations. The browser probe indicates that Chromium page content was exposed in a disposable profile with --force-renderer-accessibility; the normal Chrome session was not changed.
+
+## Stage 2 capability evidence
+
+See stage2_capability_report.json and the Stage 2 section in RESULTS.md for the Windows OCR matrix, repeatable Chrome UIA InvokePattern tests, SendInput fallback, and 3/3 four-layer end-to-end fixture results.

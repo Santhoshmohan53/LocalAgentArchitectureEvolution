@@ -1,0 +1,30 @@
+﻿{
+  "host": "GHOST-WS",
+  "os_build": "10.0.26200",
+  "test_date": "2026-12-29",
+  "browser": "Google Chrome",
+  "existing_session": {
+    "browser_controls_visible": true,
+    "page_content_exposed": false,
+    "text_pattern_nodes": 0,
+    "value_pattern_nodes": 0,
+    "legacy_accessibility_pattern_nodes": 0
+  },
+  "isolated_profile_matrix": [
+    {"case": "no_flags", "fixture_nodes_found": 0, "fixture_nodes_expected": 6},
+    {"case": "enable_features_UiaProvider_only", "fixture_nodes_found": 0, "fixture_nodes_expected": 6},
+    {"case": "force_renderer_accessibility_only", "fixture_nodes_found": 6, "fixture_nodes_expected": 6}
+  ],
+  "exposed_fixture_control_types": ["Text", "Edit", "Button", "Hyperlink"],
+  "document_text_pattern_available": false,
+  "reading_method": "Enumerate Control View UIA elements and read Current.Name",
+  "normal_chrome_restarted_or_modified": false,
+  "temporary_profile_and_fixture_removed": true,
+  "scope_limitations": [
+    "Static local HTML fixture only",
+    "No authenticated SPA tested",
+    "No portal tested",
+    "No UIA actuation tested",
+    "No CAPTCHA or site policy tested"
+  ]
+}

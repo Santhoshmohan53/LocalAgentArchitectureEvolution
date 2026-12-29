@@ -54,3 +54,23 @@ A dependency-free Python ctypes probe was added as win_event_probe.py.
 - This proves window-level event delivery only. It does not prove UIA text-change subscriptions, browser DOM extraction, OCR, or actuation.
 
 **Interpretation:** event-driven wake-up is technically available without pywin32 or a polling loop. The next observation step is to add UIA event subscriptions / targeted accessibility reads and measure whether they provide useful semantic deltas. OCR remains a separate fallback and has not yet been tested end-to-end.
+
+## Browser accessibility probe — 2026-12-29
+
+A read-only Chrome UI Automation probe was run against the user's existing Chrome window and against disposable Chrome profiles using a local HTML fixture.
+
+**Existing Chrome session (no launch changes):**
+- Browser chrome controls were visible in UIA.
+- A page Document node existed, but the scan found no TextPattern, ValuePattern, or LegacyIAccessiblePattern providers and did not expose the page's fixture/content nodes.
+- Therefore the current normal Chrome launch cannot yet be assumed to provide usable page-content accessibility to this agent.
+
+**Disposable-profile flag matrix:**
+- No flags: 0 of 6 known page fixture nodes exposed.
+- --enable-features=UiaProvider only: 0 of 6 known page fixture nodes exposed.
+- --force-renderer-accessibility only: 6 of 6 known page fixture nodes exposed (heading, paragraph, label, edit, button, link).
+- The exposed content appeared as named UIA controls/text nodes in the Control View tree. TextPattern was not available on the Document node; the successful path was enumerating accessible element names.
+- Test profile, local fixture, and browser process were removed after the test. The user's normal Chrome session was not restarted or modified.
+
+**Interpretation:** Chromium can expose page content to external UIA clients without Playwright/CDP when renderer accessibility is forced at browser launch. The minimal tested switch was --force-renderer-accessibility; UiaProvider alone did not enable content exposure. This is a promising browser-read path, but it is not yet validated against authenticated SPAs, complex portals, CAPTCHA flows, or site-specific restrictions. It also proves reading only, not clicking or typing.
+
+**Next validation:** test the same UIA extraction against a normal public web page and one representative SPA in a disposable profile; compare completeness, latency, and stale-node behavior. Keep the current logged-in Chrome untouched until that evidence exists.

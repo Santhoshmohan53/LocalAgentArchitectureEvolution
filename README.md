@@ -28,3 +28,11 @@ The four-gene space contains 192 combinations. Enumeration and static coherence 
 ## Capability caveats
 Host probes distinguish installed libraries, runtime type availability and tested behavior. Windows UI Automation can be queried read-only through the .NET UIAutomation assemblies; event hooks, OCR recognition and end-to-end actuation are not claimed as working by this harness. Screen-diff prerequisites (Pillow/NumPy) do not prove OCR.
 
+
+### Additional Windows observation probes
+
+Run the event observer with:
+
+    py -3 win_event_probe.py
+
+win_event_probe.py is a 9-second, dependency-free Win32 window-event probe. See win_event_probe_report.json and browser_uia_probe_report.json for measured limitations. The browser probe indicates that Chromium page content was exposed in a disposable profile with --force-renderer-accessibility; the normal Chrome session was not changed.

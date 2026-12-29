@@ -1,0 +1,22 @@
+﻿{
+  "host": "GHOST-WS",
+  "os_build": "10.0.26200",
+  "observer": "Python ctypes / user32.SetWinEventHook",
+  "duration_seconds": 9,
+  "hooks": ["EVENT_SYSTEM_FOREGROUND", "EVENT_OBJECT_CREATE", "EVENT_OBJECT_SHOW"],
+  "controlled_trigger": "Notepad launch and close",
+  "registered_successfully": true,
+  "notepad_show_observed": true,
+  "notepad_foreground_observed": true,
+  "unfiltered_event_count": 51,
+  "filtered_event_count": 12,
+  "clean_unhook": true,
+  "limitations": [
+    "Window-level events only",
+    "Shell transition windows still create noise",
+    "No UIA text-change event subscription tested",
+    "No browser DOM/accessibility extraction tested",
+    "No OCR tested",
+    "No actuation tested"
+  ]
+}

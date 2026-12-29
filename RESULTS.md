@@ -40,3 +40,17 @@
 ## Final conclusion
 The Z440 can run the deterministic harness comfortably. The key prerequisite is now demonstrated: read-only Windows UIA observation works without a VLM, and synthetic frame differencing works with existing packages. The architecture-evolution search itself is **not yet validated**; the missing decisive pieces are event-driven observation, real OCR recognition, safe UIA invoke/action adapter, and goal-based postcondition verification. Until those exist, 160 genomes are statically coherent but none can be honestly ranked end-to-end.
 
+
+## Windows event observer probe — 2026-12-29
+
+A dependency-free Python ctypes probe was added as win_event_probe.py.
+
+**Measured on GHOST-WS / Windows 11 build 26200:**
+- SetWinEventHook registered successfully for foreground, top-level create, and top-level show events.
+- A controlled Notepad launch produced a SHOW event and a FOREGROUND event with the Notepad window title/class.
+- The observer ran for 9 seconds and stopped/unhooked cleanly.
+- The first unfiltered run emitted 51 events, including many child/helper windows. Filtering to visible root windows reduced the controlled run to 12 events.
+- Foreground changes still include Windows shell transition windows such as ForegroundStaging and Task Switching; these need a configurable noise filter before production use.
+- This proves window-level event delivery only. It does not prove UIA text-change subscriptions, browser DOM extraction, OCR, or actuation.
+
+**Interpretation:** event-driven wake-up is technically available without pywin32 or a polling loop. The next observation step is to add UIA event subscriptions / targeted accessibility reads and measure whether they provide useful semantic deltas. OCR remains a separate fallback and has not yet been tested end-to-end.

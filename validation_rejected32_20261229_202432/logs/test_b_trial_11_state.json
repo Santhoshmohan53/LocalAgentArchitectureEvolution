@@ -1,0 +1,25 @@
+﻿{
+    "left":  50,
+    "updated_at":  "2026-12-29T20:28:35.8748548+04:00",
+    "pid":  19940,
+    "decoy_clicks":  0,
+    "hwnd":  2230118,
+    "title":  "R32_TestB_Trial_11",
+    "scale":  2,
+    "events":  [
+                   {
+                       "status":  "WAITING",
+                       "ts":  "2026-12-29T20:28:35.1507681+04:00",
+                       "button":  ""
+                   },
+                   {
+                       "status":  "TARGET_APPROVED_COUNT=1",
+                       "ts":  "2026-12-29T20:28:35.8748548+04:00",
+                       "button":  "Approve Target"
+                   }
+               ],
+    "top":  50,
+    "last_button":  "Approve Target",
+    "status":  "TARGET_APPROVED_COUNT=1",
+    "target_clicks":  1
+}

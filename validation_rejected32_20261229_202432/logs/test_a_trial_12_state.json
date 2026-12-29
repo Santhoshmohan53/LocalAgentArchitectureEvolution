@@ -1,0 +1,20 @@
+﻿{
+    "last_button":  "",
+    "updated_at":  "2026-12-29T20:27:27.3150037+04:00",
+    "hwnd":  2688676,
+    "scale":  0.85,
+    "left":  900,
+    "decoy_clicks":  0,
+    "top":  400,
+    "events":  [
+                   {
+                       "status":  "WAITING",
+                       "ts":  "2026-12-29T20:27:27.3150037+04:00",
+                       "button":  ""
+                   }
+               ],
+    "status":  "WAITING",
+    "pid":  20712,
+    "title":  "R32_TestA_Trial_12",
+    "target_clicks":  0
+}

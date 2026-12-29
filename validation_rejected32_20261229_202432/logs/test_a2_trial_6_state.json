@@ -1,0 +1,19 @@
+﻿{
+    "last_button":  "",
+    "updated_at":  "2026-12-29T20:27:48.3414367+04:00",
+    "scale":  1.25,
+    "left":  1100,
+    "decoy_clicks":  0,
+    "top":  540,
+    "events":  [
+                   {
+                       "status":  "WAITING",
+                       "ts":  "2026-12-29T20:27:48.3414367+04:00",
+                       "button":  ""
+                   }
+               ],
+    "status":  "WAITING",
+    "pid":  20132,
+    "title":  "R32_TestA2_Trial_6",
+    "target_clicks":  0
+}

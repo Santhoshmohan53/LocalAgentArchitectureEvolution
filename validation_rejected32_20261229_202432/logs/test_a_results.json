@@ -1,0 +1,679 @@
+﻿[
+    {
+        "trial":  1,
+        "desc":  "top-left 100%",
+        "left":  60,
+        "top":  60,
+        "layout_scale":  1,
+        "os_dpi":  "96x96",
+        "title":  "R32_TestA_Trial_1",
+        "fixture_pid":  13288,
+        "fixture_hwnd":  1246984,
+        "screenshot":  "C:\\Users\\user\\Documents\\My Workspace\\LocalAgentArchitectureEvolution\\validation_rejected32_20261229_202432\\screenshots\\test_a_trial_1.png",
+        "capture_ms":  80.43,
+        "ocr_ms":  89.33,
+        "uia_resolve_ms":  99.76,
+        "invoke_ms":  null,
+        "total_ms":  2130.84,
+        "ocr_lines":  [
+                          "Disposable Validation Fixture",
+                          "STATUS: WAITING",
+                          "Approve Target",
+                          "Reject Order",
+                          "Reset State",
+                          "Approve Decoy",
+                          "Cancel Action"
+                      ],
+        "matched_line":  "Approve Target",
+        "ocr_bbox_screen":  {
+                                "y":  196,
+                                "w":  102,
+                                "h":  13,
+                                "x":  122
+                            },
+        "ocr_center_screen":  {
+                                  "y":  202,
+                                  "x":  173
+                              },
+        "resolved_name":  "Approve Target",
+        "resolved_control_type":  "ControlType.Text",
+        "resolved_automation_id":  "",
+        "resolved_bounds":  {
+                                "y":  191,
+                                "w":  102,
+                                "h":  19,
+                                "x":  122
+                            },
+        "supported_patterns":  [
+                                   "SynchronizedInputPatternIdentifiers.Pattern"
+                               ],
+        "invoke_pattern_available":  false,
+        "invoked":  false,
+        "wrong_element":  true,
+        "ocr_error":  null,
+        "postcondition_status":  null,
+        "postcondition_target_clicks":  0,
+        "postcondition_decoy_clicks":  0,
+        "passed":  false,
+        "failure_reason":  "Resolved wrong element: \u0027Approve Target\u0027 (ControlType.Text)"
+    },
+    {
+        "trial":  2,
+        "desc":  "upper-left-mid 100%",
+        "left":  300,
+        "top":  120,
+        "layout_scale":  1,
+        "os_dpi":  "96x96",
+        "title":  "R32_TestA_Trial_2",
+        "fixture_pid":  2604,
+        "fixture_hwnd":  11666104,
+        "screenshot":  "C:\\Users\\user\\Documents\\My Workspace\\LocalAgentArchitectureEvolution\\validation_rejected32_20261229_202432\\screenshots\\test_a_trial_2.png",
+        "capture_ms":  28.63,
+        "ocr_ms":  19.08,
+        "uia_resolve_ms":  5.81,
+        "invoke_ms":  null,
+        "total_ms":  1794.61,
+        "ocr_lines":  [
+                          "Disposable Validation Fixture",
+                          "STATUS: WAITING",
+                          "Approve Target",
+                          "Reject Order",
+                          "Reset State",
+                          "Approve Decoy",
+                          "Cancel Action"
+                      ],
+        "matched_line":  "Approve Target",
+        "ocr_bbox_screen":  {
+                                "y":  256,
+                                "w":  102,
+                                "h":  13,
+                                "x":  362
+                            },
+        "ocr_center_screen":  {
+                                  "y":  262,
+                                  "x":  413
+                              },
+        "resolved_name":  "Approve Target",
+        "resolved_control_type":  "ControlType.Text",
+        "resolved_automation_id":  "",
+        "resolved_bounds":  {
+                                "y":  251,
+                                "w":  102,
+                                "h":  19,
+                                "x":  362
+                            },
+        "supported_patterns":  [
+                                   "SynchronizedInputPatternIdentifiers.Pattern"
+                               ],
+        "invoke_pattern_available":  false,
+        "invoked":  false,
+        "wrong_element":  true,
+        "ocr_error":  null,
+        "postcondition_status":  null,
+        "postcondition_target_clicks":  0,
+        "postcondition_decoy_clicks":  0,
+        "passed":  false,
+        "failure_reason":  "Resolved wrong element: \u0027Approve Target\u0027 (ControlType.Text)"
+    },
+    {
+        "trial":  3,
+        "desc":  "center 100%",
+        "left":  700,
+        "top":  260,
+        "layout_scale":  1,
+        "os_dpi":  "96x96",
+        "title":  "R32_TestA_Trial_3",
+        "fixture_pid":  20116,
+        "fixture_hwnd":  657266,
+        "screenshot":  "C:\\Users\\user\\Documents\\My Workspace\\LocalAgentArchitectureEvolution\\validation_rejected32_20261229_202432\\screenshots\\test_a_trial_3.png",
+        "capture_ms":  21,
+        "ocr_ms":  11.92,
+        "uia_resolve_ms":  6.24,
+        "invoke_ms":  null,
+        "total_ms":  1784.91,
+        "ocr_lines":  [
+                          "Disposable Validation Fixture",
+                          "STATUS: WAITING",
+                          "Approve Target",
+                          "Reject Order",
+                          "Reset State",
+                          "Approve Decoy",
+                          "Cancel Action"
+                      ],
+        "matched_line":  "Approve Target",
+        "ocr_bbox_screen":  {
+                                "y":  396,
+                                "w":  102,
+                                "h":  13,
+                                "x":  762
+                            },
+        "ocr_center_screen":  {
+                                  "y":  402,
+                                  "x":  813
+                              },
+        "resolved_name":  "Approve Target",
+        "resolved_control_type":  "ControlType.Text",
+        "resolved_automation_id":  "",
+        "resolved_bounds":  {
+                                "y":  391,
+                                "w":  102,
+                                "h":  19,
+                                "x":  762
+                            },
+        "supported_patterns":  [
+                                   "SynchronizedInputPatternIdentifiers.Pattern"
+                               ],
+        "invoke_pattern_available":  false,
+        "invoked":  false,
+        "wrong_element":  true,
+        "ocr_error":  null,
+        "postcondition_status":  null,
+        "postcondition_target_clicks":  0,
+        "postcondition_decoy_clicks":  0,
+        "passed":  false,
+        "failure_reason":  "Resolved wrong element: \u0027Approve Target\u0027 (ControlType.Text)"
+    },
+    {
+        "trial":  4,
+        "desc":  "top-right 100%",
+        "left":  1250,
+        "top":  80,
+        "layout_scale":  1,
+        "os_dpi":  "96x96",
+        "title":  "R32_TestA_Trial_4",
+        "fixture_pid":  17552,
+        "fixture_hwnd":  460646,
+        "screenshot":  "C:\\Users\\user\\Documents\\My Workspace\\LocalAgentArchitectureEvolution\\validation_rejected32_20261229_202432\\screenshots\\test_a_trial_4.png",
+        "capture_ms":  27.75,
+        "ocr_ms":  14.77,
+        "uia_resolve_ms":  5.49,
+        "invoke_ms":  null,
+        "total_ms":  1770.41,
+        "ocr_lines":  [
+                          "Disposable Validation Fixture",
+                          "STATUS: WAITING",
+                          "Approve Target",
+                          "Reject Order",
+                          "Reset State",
+                          "Approve Decoy",
+                          "Cancel Action"
+                      ],
+        "matched_line":  "Approve Target",
+        "ocr_bbox_screen":  {
+                                "y":  216,
+                                "w":  102,
+                                "h":  13,
+                                "x":  1312
+                            },
+        "ocr_center_screen":  {
+                                  "y":  222,
+                                  "x":  1363
+                              },
+        "resolved_name":  "Approve Target",
+        "resolved_control_type":  "ControlType.Text",
+        "resolved_automation_id":  "",
+        "resolved_bounds":  {
+                                "y":  211,
+                                "w":  102,
+                                "h":  19,
+                                "x":  1312
+                            },
+        "supported_patterns":  [
+                                   "SynchronizedInputPatternIdentifiers.Pattern"
+                               ],
+        "invoke_pattern_available":  false,
+        "invoked":  false,
+        "wrong_element":  true,
+        "ocr_error":  null,
+        "postcondition_status":  null,
+        "postcondition_target_clicks":  0,
+        "postcondition_decoy_clicks":  0,
+        "passed":  false,
+        "failure_reason":  "Resolved wrong element: \u0027Approve Target\u0027 (ControlType.Text)"
+    },
+    {
+        "trial":  5,
+        "desc":  "lower-left 100%",
+        "left":  120,
+        "top":  620,
+        "layout_scale":  1,
+        "os_dpi":  "96x96",
+        "title":  "R32_TestA_Trial_5",
+        "fixture_pid":  20408,
+        "fixture_hwnd":  1705762,
+        "screenshot":  "C:\\Users\\user\\Documents\\My Workspace\\LocalAgentArchitectureEvolution\\validation_rejected32_20261229_202432\\screenshots\\test_a_trial_5.png",
+        "capture_ms":  20.24,
+        "ocr_ms":  11.94,
+        "uia_resolve_ms":  5.44,
+        "invoke_ms":  null,
+        "total_ms":  1750.85,
+        "ocr_lines":  [
+                          "Disposable Validation Fixture",
+                          "STATUS: WAITING",
+                          "Approve Target",
+                          "Reject Order",
+                          "Reset State",
+                          "Approve Decoy",
+                          "Cancel Action"
+                      ],
+        "matched_line":  "Approve Target",
+        "ocr_bbox_screen":  {
+                                "y":  756,
+                                "w":  102,
+                                "h":  13,
+                                "x":  182
+                            },
+        "ocr_center_screen":  {
+                                  "y":  762,
+                                  "x":  233
+                              },
+        "resolved_name":  "Approve Target",
+        "resolved_control_type":  "ControlType.Text",
+        "resolved_automation_id":  "",
+        "resolved_bounds":  {
+                                "y":  751,
+                                "w":  102,
+                                "h":  19,
+                                "x":  182
+                            },
+        "supported_patterns":  [
+                                   "SynchronizedInputPatternIdentifiers.Pattern"
+                               ],
+        "invoke_pattern_available":  false,
+        "invoked":  false,
+        "wrong_element":  true,
+        "ocr_error":  null,
+        "postcondition_status":  null,
+        "postcondition_target_clicks":  0,
+        "postcondition_decoy_clicks":  0,
+        "passed":  false,
+        "failure_reason":  "Resolved wrong element: \u0027Approve Target\u0027 (ControlType.Text)"
+    },
+    {
+        "trial":  6,
+        "desc":  "lower-right 125% layout scale",
+        "left":  1100,
+        "top":  540,
+        "layout_scale":  1.25,
+        "os_dpi":  "96x96",
+        "title":  "R32_TestA_Trial_6",
+        "fixture_pid":  20104,
+        "fixture_hwnd":  1378110,
+        "screenshot":  "C:\\Users\\user\\Documents\\My Workspace\\LocalAgentArchitectureEvolution\\validation_rejected32_20261229_202432\\screenshots\\test_a_trial_6.png",
+        "capture_ms":  18.67,
+        "ocr_ms":  12.67,
+        "uia_resolve_ms":  5.58,
+        "invoke_ms":  null,
+        "total_ms":  1667.31,
+        "ocr_lines":  [
+                          "Disposable Validation Fixture",
+                          "STATUS: WAITING",
+                          "Approve Target",
+                          "Reject Order",
+                          "Reset State",
+                          "Approve Decoy",
+                          "Cancel Action"
+                      ],
+        "matched_line":  "Approve Target",
+        "ocr_bbox_screen":  {
+                                "y":  697,
+                                "w":  127,
+                                "h":  17,
+                                "x":  1171
+                            },
+        "ocr_center_screen":  {
+                                  "y":  706,
+                                  "x":  1234
+                              },
+        "resolved_name":  "Approve Target",
+        "resolved_control_type":  "ControlType.Text",
+        "resolved_automation_id":  "",
+        "resolved_bounds":  {
+                                "y":  691,
+                                "w":  127,
+                                "h":  24,
+                                "x":  1171
+                            },
+        "supported_patterns":  [
+                                   "SynchronizedInputPatternIdentifiers.Pattern"
+                               ],
+        "invoke_pattern_available":  false,
+        "invoked":  false,
+        "wrong_element":  true,
+        "ocr_error":  null,
+        "postcondition_status":  null,
+        "postcondition_target_clicks":  0,
+        "postcondition_decoy_clicks":  0,
+        "passed":  false,
+        "failure_reason":  "Resolved wrong element: \u0027Approve Target\u0027 (ControlType.Text)"
+    },
+    {
+        "trial":  7,
+        "desc":  "upper-left 125% layout scale",
+        "left":  200,
+        "top":  140,
+        "layout_scale":  1.25,
+        "os_dpi":  "96x96",
+        "title":  "R32_TestA_Trial_7",
+        "fixture_pid":  16004,
+        "fixture_hwnd":  null,
+        "screenshot":  "C:\\Users\\user\\Documents\\My Workspace\\LocalAgentArchitectureEvolution\\validation_rejected32_20261229_202432\\screenshots\\test_a_trial_7.png",
+        "capture_ms":  null,
+        "ocr_ms":  null,
+        "uia_resolve_ms":  null,
+        "invoke_ms":  null,
+        "total_ms":  10068.26,
+        "ocr_lines":  [
+
+                      ],
+        "matched_line":  null,
+        "ocr_bbox_screen":  null,
+        "ocr_center_screen":  null,
+        "resolved_name":  null,
+        "resolved_control_type":  null,
+        "resolved_automation_id":  null,
+        "resolved_bounds":  null,
+        "supported_patterns":  [
+
+                               ],
+        "invoke_pattern_available":  false,
+        "invoked":  false,
+        "wrong_element":  false,
+        "ocr_error":  null,
+        "postcondition_status":  null,
+        "postcondition_target_clicks":  0,
+        "postcondition_decoy_clicks":  0,
+        "passed":  false,
+        "failure_reason":  "Fixture window did not report HWND in time"
+    },
+    {
+        "trial":  8,
+        "desc":  "center 150% layout scale",
+        "left":  600,
+        "top":  200,
+        "layout_scale":  1.5,
+        "os_dpi":  "96x96",
+        "title":  "R32_TestA_Trial_8",
+        "fixture_pid":  18136,
+        "fixture_hwnd":  1509182,
+        "screenshot":  "C:\\Users\\user\\Documents\\My Workspace\\LocalAgentArchitectureEvolution\\validation_rejected32_20261229_202432\\screenshots\\test_a_trial_8.png",
+        "capture_ms":  29.85,
+        "ocr_ms":  33.21,
+        "uia_resolve_ms":  7.72,
+        "invoke_ms":  null,
+        "total_ms":  2022.29,
+        "ocr_lines":  [
+                          "Disposable Validation Fixture",
+                          "STATUS: WAITING",
+                          "Approve Target",
+                          "Reject Order",
+                          "Reset State",
+                          "Approve Decoy",
+                          "Cancel Action"
+                      ],
+        "matched_line":  "Approve Target",
+        "ocr_bbox_screen":  {
+                                "y":  379,
+                                "w":  153,
+                                "h":  20,
+                                "x":  679
+                            },
+        "ocr_center_screen":  {
+                                  "y":  389,
+                                  "x":  756
+                              },
+        "resolved_name":  "Approve Target",
+        "resolved_control_type":  "ControlType.Text",
+        "resolved_automation_id":  "",
+        "resolved_bounds":  {
+                                "y":  371,
+                                "w":  153,
+                                "h":  28,
+                                "x":  679
+                            },
+        "supported_patterns":  [
+                                   "SynchronizedInputPatternIdentifiers.Pattern"
+                               ],
+        "invoke_pattern_available":  false,
+        "invoked":  false,
+        "wrong_element":  true,
+        "ocr_error":  null,
+        "postcondition_status":  null,
+        "postcondition_target_clicks":  0,
+        "postcondition_decoy_clicks":  0,
+        "passed":  false,
+        "failure_reason":  "Resolved wrong element: \u0027Approve Target\u0027 (ControlType.Text)"
+    },
+    {
+        "trial":  9,
+        "desc":  "top-left 150% layout scale",
+        "left":  100,
+        "top":  100,
+        "layout_scale":  1.5,
+        "os_dpi":  "96x96",
+        "title":  "R32_TestA_Trial_9",
+        "fixture_pid":  17604,
+        "fixture_hwnd":  1967906,
+        "screenshot":  "C:\\Users\\user\\Documents\\My Workspace\\LocalAgentArchitectureEvolution\\validation_rejected32_20261229_202432\\screenshots\\test_a_trial_9.png",
+        "capture_ms":  40.44,
+        "ocr_ms":  25.75,
+        "uia_resolve_ms":  7.66,
+        "invoke_ms":  null,
+        "total_ms":  2074.83,
+        "ocr_lines":  [
+                          "Disposable Validation Fixture",
+                          "STATUS: WAITING",
+                          "Approve Target",
+                          "Reject Order",
+                          "Reset State",
+                          "Approve Decoy",
+                          "Cancel Action"
+                      ],
+        "matched_line":  "Approve Target",
+        "ocr_bbox_screen":  {
+                                "y":  279,
+                                "w":  153,
+                                "h":  20,
+                                "x":  179
+                            },
+        "ocr_center_screen":  {
+                                  "y":  289,
+                                  "x":  256
+                              },
+        "resolved_name":  "Approve Target",
+        "resolved_control_type":  "ControlType.Text",
+        "resolved_automation_id":  "",
+        "resolved_bounds":  {
+                                "y":  271,
+                                "w":  153,
+                                "h":  28,
+                                "x":  179
+                            },
+        "supported_patterns":  [
+                                   "SynchronizedInputPatternIdentifiers.Pattern"
+                               ],
+        "invoke_pattern_available":  false,
+        "invoked":  false,
+        "wrong_element":  true,
+        "ocr_error":  null,
+        "postcondition_status":  null,
+        "postcondition_target_clicks":  0,
+        "postcondition_decoy_clicks":  0,
+        "passed":  false,
+        "failure_reason":  "Resolved wrong element: \u0027Approve Target\u0027 (ControlType.Text)"
+    },
+    {
+        "trial":  10,
+        "desc":  "center-high 175% layout scale",
+        "left":  500,
+        "top":  120,
+        "layout_scale":  1.75,
+        "os_dpi":  "96x96",
+        "title":  "R32_TestA_Trial_10",
+        "fixture_pid":  15684,
+        "fixture_hwnd":  853862,
+        "screenshot":  "C:\\Users\\user\\Documents\\My Workspace\\LocalAgentArchitectureEvolution\\validation_rejected32_20261229_202432\\screenshots\\test_a_trial_10.png",
+        "capture_ms":  36.75,
+        "ocr_ms":  23.62,
+        "uia_resolve_ms":  7.47,
+        "invoke_ms":  null,
+        "total_ms":  2240.82,
+        "ocr_lines":  [
+                          "Disposable Validation Fixture",
+                          "STATUS: WAITING",
+                          "Approve Target",
+                          "Reject Order",
+                          "Reset State",
+                          "Approve Decoy",
+                          "Cancel Action"
+                      ],
+        "matched_line":  "Approve Target",
+        "ocr_bbox_screen":  {
+                                "y":  320,
+                                "w":  178,
+                                "h":  24,
+                                "x":  588
+                            },
+        "ocr_center_screen":  {
+                                  "y":  332,
+                                  "x":  677
+                              },
+        "resolved_name":  "Approve Target",
+        "resolved_control_type":  "ControlType.Text",
+        "resolved_automation_id":  "",
+        "resolved_bounds":  {
+                                "y":  311,
+                                "w":  178,
+                                "h":  33,
+                                "x":  588
+                            },
+        "supported_patterns":  [
+                                   "SynchronizedInputPatternIdentifiers.Pattern"
+                               ],
+        "invoke_pattern_available":  false,
+        "invoked":  false,
+        "wrong_element":  true,
+        "ocr_error":  null,
+        "postcondition_status":  null,
+        "postcondition_target_clicks":  0,
+        "postcondition_decoy_clicks":  0,
+        "passed":  false,
+        "failure_reason":  "Resolved wrong element: \u0027Approve Target\u0027 (ControlType.Text)"
+    },
+    {
+        "trial":  11,
+        "desc":  "top-left 200% layout scale",
+        "left":  40,
+        "top":  40,
+        "layout_scale":  2,
+        "os_dpi":  "96x96",
+        "title":  "R32_TestA_Trial_11",
+        "fixture_pid":  21444,
+        "fixture_hwnd":  2098978,
+        "screenshot":  "C:\\Users\\user\\Documents\\My Workspace\\LocalAgentArchitectureEvolution\\validation_rejected32_20261229_202432\\screenshots\\test_a_trial_11.png",
+        "capture_ms":  42.77,
+        "ocr_ms":  28.63,
+        "uia_resolve_ms":  8.45,
+        "invoke_ms":  null,
+        "total_ms":  2345,
+        "ocr_lines":  [
+                          "Disposable Validation Fixture",
+                          "STATUS: WAITING",
+                          "Approve Target",
+                          "Reject Order",
+                          "Reset State",
+                          "Approve Decoy",
+                          "Cancel Action"
+                      ],
+        "matched_line":  "Approve Target",
+        "ocr_bbox_screen":  {
+                                "y":  262,
+                                "w":  204,
+                                "h":  26,
+                                "x":  136
+                            },
+        "ocr_center_screen":  {
+                                  "y":  275,
+                                  "x":  238
+                              },
+        "resolved_name":  "Approve Target",
+        "resolved_control_type":  "ControlType.Text",
+        "resolved_automation_id":  "",
+        "resolved_bounds":  {
+                                "y":  251,
+                                "w":  204,
+                                "h":  38,
+                                "x":  136
+                            },
+        "supported_patterns":  [
+                                   "SynchronizedInputPatternIdentifiers.Pattern"
+                               ],
+        "invoke_pattern_available":  false,
+        "invoked":  false,
+        "wrong_element":  true,
+        "ocr_error":  null,
+        "postcondition_status":  null,
+        "postcondition_target_clicks":  0,
+        "postcondition_decoy_clicks":  0,
+        "passed":  false,
+        "failure_reason":  "Resolved wrong element: \u0027Approve Target\u0027 (ControlType.Text)"
+    },
+    {
+        "trial":  12,
+        "desc":  "mid-right 85% downscaled",
+        "left":  900,
+        "top":  400,
+        "layout_scale":  0.85,
+        "os_dpi":  "96x96",
+        "title":  "R32_TestA_Trial_12",
+        "fixture_pid":  20712,
+        "fixture_hwnd":  2688676,
+        "screenshot":  "C:\\Users\\user\\Documents\\My Workspace\\LocalAgentArchitectureEvolution\\validation_rejected32_20261229_202432\\screenshots\\test_a_trial_12.png",
+        "capture_ms":  32.83,
+        "ocr_ms":  30.62,
+        "uia_resolve_ms":  10.89,
+        "invoke_ms":  null,
+        "total_ms":  2376.9,
+        "ocr_lines":  [
+                          "Disposable Validation Fixture",
+                          "STATUS: WAITING",
+                          "Approve Target",
+                          "Reject Order",
+                          "Reset Stite",
+                          "Approve Decoy",
+                          "Cancel Action"
+                      ],
+        "matched_line":  "Approve Target",
+        "ocr_bbox_screen":  {
+                                "y":  523,
+                                "w":  87,
+                                "h":  12,
+                                "x":  957
+                            },
+        "ocr_center_screen":  {
+                                  "y":  529,
+                                  "x":  1000
+                              },
+        "resolved_name":  "Approve Target",
+        "resolved_control_type":  "ControlType.Text",
+        "resolved_automation_id":  "",
+        "resolved_bounds":  {
+                                "y":  519,
+                                "w":  87,
+                                "h":  16,
+                                "x":  957
+                            },
+        "supported_patterns":  [
+                                   "SynchronizedInputPatternIdentifiers.Pattern"
+                               ],
+        "invoke_pattern_available":  false,
+        "invoked":  false,
+        "wrong_element":  true,
+        "ocr_error":  null,
+        "postcondition_status":  null,
+        "postcondition_target_clicks":  0,
+        "postcondition_decoy_clicks":  0,
+        "passed":  false,
+        "failure_reason":  "Resolved wrong element: \u0027Approve Target\u0027 (ControlType.Text)"
+    }
+]

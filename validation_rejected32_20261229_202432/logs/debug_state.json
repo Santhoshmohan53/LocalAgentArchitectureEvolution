@@ -1,0 +1,20 @@
+﻿{
+    "last_button":  "",
+    "updated_at":  "2026-12-29T20:26:19.9636445+04:00",
+    "hwnd":  3081730,
+    "scale":  1,
+    "left":  100,
+    "decoy_clicks":  0,
+    "top":  100,
+    "events":  [
+                   {
+                       "status":  "WAITING",
+                       "ts":  "2026-12-29T20:26:19.9636445+04:00",
+                       "button":  ""
+                   }
+               ],
+    "status":  "WAITING",
+    "pid":  19952,
+    "title":  "Debug_Fixture",
+    "target_clicks":  0
+}

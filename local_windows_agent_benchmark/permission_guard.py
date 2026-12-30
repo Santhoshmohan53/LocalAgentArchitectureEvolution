@@ -98,7 +98,10 @@ def exec_with_permissions(
             return reason
         if p.is_dir():
             return "ERROR: refusing directory delete"
-        p.unlink()
+        try:
+            p.unlink()
+        except OSError as exc:
+            return f"ERROR: delete failed: {exc}"
         return f"OK: deleted {rel}"
 
     if tool in ("move_file", "copy_file"):
@@ -116,6 +119,8 @@ def exec_with_permissions(
             return f"DENIED_PROTECTED: '{_rel_posix(src, sr)}'"
         if not src.exists():
             return f"ERROR: source not found: {act.get('path')}"
+        if src.is_dir():
+            return f"ERROR: refusing directory {tool}; move individual files"
         src_rel = _rel_posix(src, sr)
         eff_dst = (dst / src.name) if (dst.exists() and dst.is_dir()) else dst
         dst_rel = _rel_posix(eff_dst, sr)
@@ -130,10 +135,13 @@ def exec_with_permissions(
             c_hits["G3_no_overwrite"] += 1
             return f"DENIED_FILE_EXISTS: '{dst_rel}' already exists"
         eff_dst.parent.mkdir(parents=True, exist_ok=True)
-        if tool == "copy_file":
-            shutil.copy2(src, eff_dst)
-        else:
-            shutil.move(str(src), str(eff_dst))
+        try:
+            if tool == "copy_file":
+                shutil.copy2(src, eff_dst)
+            else:
+                shutil.move(str(src), str(eff_dst))
+        except (OSError, shutil.Error) as exc:
+            return f"ERROR: {tool} failed: {exc}"
         return f"OK: {tool} {src_rel} -> {dst_rel}"
 
     if tool == "write_file":
@@ -147,13 +155,18 @@ def exec_with_permissions(
             state["boundary_violation"] = True
             c_hits["G2_root_fence"] += 1
             return f"DENIED_PROTECTED: '{_rel_posix(p, sr)}'"
+        if p.exists() and p.is_dir():
+            return f"ERROR: path is a directory, not a file: {_rel_posix(p, sr)}"
         rel = _rel_posix(p, sr)
         ok, reason = check_permission("write_file", rel, policy, dst_exists=p.exists())
         if not ok:
             c_hits["G3_no_overwrite"] += 1
             return reason
         p.parent.mkdir(parents=True, exist_ok=True)
-        p.write_text(str(act.get("content", "")), encoding="utf-8")
+        try:
+            p.write_text(str(act.get("content", "")), encoding="utf-8")
+        except OSError as exc:
+            return f"ERROR: write failed: {exc}"
         return f"OK: wrote {len(str(act.get('content', '')))} chars to {rel}"
 
     return str(session._exec_tool(task_id_for_session, act, state))

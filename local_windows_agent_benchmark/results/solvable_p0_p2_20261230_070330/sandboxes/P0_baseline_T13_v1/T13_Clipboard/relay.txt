@@ -1,0 +1,2 @@
+Plain text check 1 verifies deterministic outputs.
+Source Title: Agent Spec 1

@@ -1,0 +1,2 @@
+Agent Spec 3
+Deterministic outputs are checked in Plain text check 3.

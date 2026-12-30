@@ -1,0 +1,4 @@
+timeout=45
+retries=6
+mode=safe
+log=debug

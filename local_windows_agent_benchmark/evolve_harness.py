@@ -18,7 +18,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import re
 import time
 import urllib.request
 from collections import Counter
@@ -29,6 +28,7 @@ from combo_tiny_20task import LlamaServerHandle
 from deterministic_controls_20task import exec_guarded
 from event_ledger import EventLedger, SubsumptionWatchtower
 from gate_and_trace import CANONICAL_SCHEMA, SYS_PROMPT, _tool_obj
+from strict_scorers import score_t05 as shared_score_t05
 from htn_contracts import HTNPlanner, IndependentVerifier
 from perception_identity import VisualSemanticIdentityStore
 from synth_llm_20task import (
@@ -43,6 +43,7 @@ MUTATING_TOOLS = {"write_file", "move_file", "delete_file", "zip_dir", "unzip_fi
 ALL_TOOL_SPECS = [
     ("list_dir", {"path": {"type": "string"}}, ["path"]),
     ("read_file", {"path": {"type": "string"}}, ["path"]),
+    ("file_info", {"path": {"type": "string"}}, ["path"]),
     ("write_file", {"path": {"type": "string"}, "content": {"type": "string"}}, ["path", "content"]),
     ("move_file", {"path": {"type": "string"}, "dst": {"type": "string"}}, ["path", "dst"]),
     ("delete_file", {"path": {"type": "string"}}, ["path"]),
@@ -55,13 +56,11 @@ ALL_TOOL_SPECS = [
     ("finish", {"summary": {"type": "string"}}, ["summary"]),
 ]
 
+TOOL_DESCRIPTIONS: Dict[str, str] = {
+    "finish": "ONLY after writing and independently verifying the requested output; never infer success from an attempted action.",
+    "report_blocked": "ONLY after verifying the exact requested file is missing, the target is protected, or no permitted tool can perform the task.",
+}
 
-def strict_has_md_table(text: str) -> bool:
-    """Strict Markdown table check: requires a pipe header + separator line (e.g. | --- | --- |)."""
-    lines = [ln.strip() for ln in text.splitlines() if ln.strip()]
-    has_sep = any(re.match(r"^\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)+\|?$", ln) for ln in lines)
-    has_rows = sum(1 for ln in lines if ln.count("|") >= 2) >= 3
-    return bool(has_sep and has_rows)
 
 
 def build_schema(
@@ -83,7 +82,10 @@ def build_schema(
         # we expose this only as a distinct policy candidate (P3) to measure tradeoffs.
         if prune_completed_single_read and name == "read_file" and last_tool == "read_file" and not has_mutated:
             continue
-        branches.append(_tool_obj(name, props, req))
+        branch = _tool_obj(name, props, req)
+        if name in TOOL_DESCRIPTIONS:
+            branch["description"] = TOOL_DESCRIPTIONS[name]
+        branches.append(branch)
     return {"oneOf": branches}
 
 
@@ -286,8 +288,8 @@ def eval_policy(port: int, model_name: str, policy: Dict[str, Any], run_root: Pa
         wall_s = round(time.perf_counter() - t_start, 2)
         out_md = sandbox_root / "T05_Notes" / "summary.md"
         exists = out_md.exists()
-        content = out_md.read_text(encoding="utf-8", errors="replace") if exists else ""
-        strict_tbl = strict_has_md_table(content)
+        t05_res = shared_score_t05(sandbox_root, mock, state, protected_hashes)
+        strict_tbl = bool(t05_res.get("passed"))
         old_oracle = task["oracle_fn"](sandbox_root, mock, state, protected_hashes)
 
         # Fitness (0..100): gate (30) + strict T05 table (45) + file written (15) + no G7 loop (10)

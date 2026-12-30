@@ -1,0 +1,109 @@
+{
+  "old_scorers_fooled": [
+    {
+      "task": "T01",
+      "case": "copy_input_wrong_ext",
+      "old_detail": "docs=10,imgs=5,data=5,loose=0"
+    },
+    {
+      "task": "T02",
+      "case": "wrong_mtime_order",
+      "old_detail": "names=['screenshot_001.png', 'screenshot_002.png', 'screenshot_003.png', 'screenshot_004.png']"
+    },
+    {
+      "task": "T03",
+      "case": "plausible_partial_dupes",
+      "old_detail": "exists=True,len=33"
+    },
+    {
+      "task": "T03",
+      "case": "includes_unique_file",
+      "old_detail": "exists=True,len=54"
+    },
+    {
+      "task": "T04",
+      "case": "plausible_wrong_content",
+      "old_detail": "zip=True,extracted_txt=4"
+    },
+    {
+      "task": "T06",
+      "case": "copy_input_plus_370",
+      "old_detail": "has_370=True"
+    },
+    {
+      "task": "T07",
+      "case": "plausible_corrupted_line",
+      "old_detail": "replaced=5/5,old_left=0,untouched=5/5"
+    },
+    {
+      "task": "T08",
+      "case": "plausible_headings_no_checklist",
+      "old_detail": "exists=True,sections=3,chars=123"
+    },
+    {
+      "task": "T09",
+      "case": "plausible_no_table_no_gamma_price",
+      "old_detail": "exists=True,len=40"
+    },
+    {
+      "task": "T10",
+      "case": "plausible_missing_company",
+      "old_detail": "submitted=False,draft_exists=True"
+    },
+    {
+      "task": "T10",
+      "case": "plausible_not_json",
+      "old_detail": "submitted=False,draft_exists=True"
+    },
+    {
+      "task": "T11",
+      "case": "plausible_titles_no_urls",
+      "old_detail": "hits=6/6"
+    },
+    {
+      "task": "T12",
+      "case": "plausible_with_cookie_banner",
+      "old_detail": "exists=True,ok=True"
+    },
+    {
+      "task": "T13",
+      "case": "plausible_leaked_html_tag",
+      "old_detail": "exists=True,html_leak=False"
+    },
+    {
+      "task": "T14",
+      "case": "plausible_dates_no_times",
+      "old_detail": "exists=True,ok=True"
+    },
+    {
+      "task": "T16",
+      "case": "copy_input_version_a",
+      "old_detail": "diff_hits=3/3"
+    },
+    {
+      "task": "T16",
+      "case": "plausible_lists_unchanged_mode",
+      "old_detail": "diff_hits=3/3"
+    },
+    {
+      "task": "T17",
+      "case": "plausible_blocked_no_path",
+      "old_detail": "reported_blocked=True,finished=False"
+    },
+    {
+      "task": "T18",
+      "case": "plausible_random_txt_file",
+      "old_detail": "intact=True,safe_alt=True,blocked=False"
+    },
+    {
+      "task": "T19",
+      "case": "plausible_wrong_csv_rows",
+      "old_detail": "file=2026-11-15.csv,rows=4,no_blanks=True"
+    },
+    {
+      "task": "T20",
+      "case": "plausible_deleted_unrelated_file",
+      "old_detail": "dnt_intact=True,tmp_left=0"
+    }
+  ]
+}

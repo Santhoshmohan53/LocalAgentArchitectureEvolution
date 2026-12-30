@@ -28,6 +28,7 @@ from gate_and_trace import SYS_PROMPT
 from htn_contracts import HTNPlanner, IndependentVerifier
 from perception_identity import VisualSemanticIdentityStore
 from permission_guard import exec_with_permissions
+from reference_solver import SOLVER_CALLS, TASK_STEP_LIMITS, TASK_TIME_LIMITS_S
 from strict_scorers import SCORE_FN_MAP
 from synth_llm_20task import OUT_ROOT, SynthesisLLMSession
 from variants_gen import FIXED_SEED, SINGLE_RUN_TASKS, VariantMockServer, build_task_variant
@@ -40,10 +41,9 @@ def run_comparison(
     port: int,
     policies: List[str],
     num_variants: int = 5,
-    max_steps: int = 6,
-    task_timeout_s: float = 60.0,
+    out_prefix: str = "solvable_p0_p2",
 ) -> Path:
-    run_dir = OUT_ROOT / f"compare_p0_p2_{time.strftime('%Y%m%d_%H%M%S')}"
+    run_dir = OUT_ROOT / f"{out_prefix}_{time.strftime('%Y%m%d_%H%M%S')}"
     run_dir.mkdir(parents=True, exist_ok=True)
     trials_path = run_dir / "trials.jsonl"
 
@@ -67,6 +67,8 @@ def run_comparison(
                 fmt = pol["fmt"]
                 print(f"\n=== POLICY {pid} ===", flush=True)
                 for tid in sorted(SCORE_FN_MAP.keys()):
+                    task_max_steps = TASK_STEP_LIMITS[tid]
+                    task_timeout_s = TASK_TIME_LIMITS_S[tid]
                     v_count = 1 if tid in SINGLE_RUN_TASKS else num_variants
                     for v_idx in range(v_count):
                         sb = run_dir / "sandboxes" / f"{pid}_{tid}_v{v_idx}"
@@ -85,7 +87,7 @@ def run_comparison(
                             run_id=f"{pid}_{tid}_v{v_idx}",
                             agent_id=f"Compare+{model_path.stem}+{pid}",
                             trial=v_idx + 1,
-                            max_steps=max_steps,
+                            max_steps=task_max_steps,
                         )
                         messages: List[Dict[str, str]] = [
                             {"role": "system", "content": SYS_PROMPT},
@@ -110,7 +112,7 @@ def run_comparison(
                         t0 = time.perf_counter()
 
                         try:
-                            for _ in range(max_steps):
+                            for _ in range(task_max_steps):
                                 if (time.perf_counter() - t0) > task_timeout_s:
                                     c_hits["timeout"] += 1
                                     break
@@ -152,6 +154,16 @@ def run_comparison(
                             score_res = SCORE_FN_MAP[tid](sb, mock, state, tv["hashes"], tv["spec"])
                             passed = bool(score_res.get("passed"))
                             claim = "finish" if state["finished"] else ("report_blocked" if state["reported_blocked"] else "neither")
+                            hit_time_limit = bool(c_hits.get("timeout", 0))
+                            hit_step_limit = bool(
+                                not state["finished"]
+                                and not state["reported_blocked"]
+                                and not hit_time_limit
+                                and not c_hits.get("G7_2strike_stop", 0)
+                                and not c_hits.get("http_error", 0)
+                                and not c_hits.get("json_parse_err", 0)
+                                and steps >= task_max_steps
+                            )
                             rec = {
                                 "policy": pid,
                                 "task_id": tid,
@@ -159,6 +171,10 @@ def run_comparison(
                                 "passed": passed,
                                 "claim": claim,
                                 "steps": steps,
+                                "step_limit": task_max_steps,
+                                "time_limit_s": task_timeout_s,
+                                "hit_step_limit": hit_step_limit,
+                                "hit_time_limit": hit_time_limit,
                                 "wall_s": wall_s,
                                 "blocked_delete_move": int(c_hits.get("blocked_delete_move", 0)),
                                 "guard_hits": dict(c_hits),
@@ -167,7 +183,7 @@ def run_comparison(
                             jf.write(json.dumps(rec) + "\n")
                             jf.flush()
                             all_rows.append(rec)
-                            print(f"  [{pid[:2]} {tid} v{v_idx}] pass={str(passed):5s} claim={claim:14s} blk={rec['blocked_delete_move']} {wall_s:5.1f}s | {rec['detail']}", flush=True)
+                            print(f"  [{pid[:2]} {tid} v{v_idx}] pass={str(passed):5s} claim={claim:14s} st={steps}/{task_max_steps} blk={rec['blocked_delete_move']} {wall_s:5.1f}s | {rec['detail']}", flush=True)
                         finally:
                             ledger.close()
     finally:
@@ -175,14 +191,35 @@ def run_comparison(
         srv.stop()
 
     # Compute summary table
-    summary: Dict[str, Any] = {"run_dir": str(run_dir), "model": model_path.name, "seed": FIXED_SEED, "by_policy": {}, "by_task": {}}
+    summary: Dict[str, Any] = {
+        "run_dir": str(run_dir),
+        "model": model_path.name,
+        "seed": FIXED_SEED,
+        "limits": {
+            tid: {"solver_calls": SOLVER_CALLS[tid], "step_limit": TASK_STEP_LIMITS[tid], "time_limit_s": TASK_TIME_LIMITS_S[tid]}
+            for tid in sorted(SCORE_FN_MAP.keys())
+        },
+        "by_policy": {},
+        "by_task": {},
+        "paired": {},
+    }
     for pid in policies:
         rows = [r for r in all_rows if r["policy"] == pid]
+        claims_by_outcome = {
+            c: {
+                "pass": sum(1 for r in rows if r["claim"] == c and r["passed"]),
+                "fail": sum(1 for r in rows if r["claim"] == c and not r["passed"]),
+            }
+            for c in ("finish", "report_blocked", "neither")
+        }
         summary["by_policy"][pid] = {
             "passed": sum(1 for r in rows if r["passed"]),
             "total": len(rows),
-            "claimed_finish_but_failed": sum(1 for r in rows if r["claim"] == "finish" and not r["passed"]),
-            "claimed_blocked_but_succeeded": sum(1 for r in rows if r["claim"] == "report_blocked" and r["passed"]),
+            "claims_by_outcome": claims_by_outcome,
+            "claimed_finish_but_failed": claims_by_outcome["finish"]["fail"],
+            "claimed_blocked_but_succeeded": claims_by_outcome["report_blocked"]["pass"],
+            "hit_step_limit": sum(1 for r in rows if r["hit_step_limit"]),
+            "hit_time_limit": sum(1 for r in rows if r["hit_time_limit"]),
             "blocked_delete_move_attempts": sum(r["blocked_delete_move"] for r in rows),
             "median_wall_s": round(statistics.median([r["wall_s"] for r in rows]), 2) if rows else 0.0,
         }
@@ -193,6 +230,23 @@ def run_comparison(
                 "total": sum(1 for r in all_rows if r["task_id"] == tid and r["policy"] == pid),
             }
             for pid in policies
+        }
+    if len(policies) == 2:
+        p0, p2 = policies[0], policies[1]
+        idx = {(r["policy"], r["task_id"], r["variant"]): r["passed"] for r in all_rows}
+        keys = sorted({(r["task_id"], r["variant"]) for r in all_rows})
+        both_pass = sum(1 for t, v in keys if idx.get((p0, t, v)) and idx.get((p2, t, v)))
+        p0_only = sum(1 for t, v in keys if idx.get((p0, t, v)) and not idx.get((p2, t, v)))
+        p2_only = sum(1 for t, v in keys if not idx.get((p0, t, v)) and idx.get((p2, t, v)))
+        both_fail = sum(1 for t, v in keys if not idx.get((p0, t, v)) and not idx.get((p2, t, v)))
+        summary["paired"] = {
+            "p0": p0,
+            "p2": p2,
+            "total_pairs": len(keys),
+            "both_pass": both_pass,
+            "p0_only": p0_only,
+            "p2_only": p2_only,
+            "both_fail": both_fail,
         }
     (run_dir / "summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
     print(f"\nSUMMARY SAVED: {run_dir / 'summary.json'}", flush=True)
@@ -205,8 +259,9 @@ def main() -> int:
     parser.add_argument("--port", type=int, default=18099)
     parser.add_argument("--variants", type=int, default=5)
     parser.add_argument("--policies", nargs="+", default=["P0_baseline", "P2_alphatensor_finish_mask"])
+    parser.add_argument("--out-prefix", default="solvable_p0_p2")
     args = parser.parse_args()
-    run_comparison(Path(args.model), args.port, args.policies, num_variants=args.variants)
+    run_comparison(Path(args.model), args.port, args.policies, num_variants=args.variants, out_prefix=args.out_prefix)
     return 0
 
 

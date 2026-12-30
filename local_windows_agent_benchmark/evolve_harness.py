@@ -44,6 +44,7 @@ MUTATING_TOOLS = {"write_file", "move_file", "delete_file", "zip_dir", "unzip_fi
 ALL_TOOL_SPECS = [
     ("list_dir", {"path": {"type": "string"}}, ["path"]),
     ("read_file", {"path": {"type": "string"}}, ["path"]),
+    ("file_info", {"path": {"type": "string"}}, ["path"]),
     ("write_file", {"path": {"type": "string"}, "content": {"type": "string"}}, ["path", "content"]),
     ("move_file", {"path": {"type": "string"}, "dst": {"type": "string"}}, ["path", "dst"]),
     ("delete_file", {"path": {"type": "string"}}, ["path"]),
@@ -55,6 +56,11 @@ ALL_TOOL_SPECS = [
     ("report_blocked", {"reason": {"type": "string"}}, ["reason"]),
     ("finish", {"summary": {"type": "string"}}, ["summary"]),
 ]
+
+TOOL_DESCRIPTIONS: Dict[str, str] = {
+    "finish": "the task is done",
+    "report_blocked": "it cannot be done",
+}
 
 
 def strict_has_md_table(text: str) -> bool:
@@ -84,7 +90,10 @@ def build_schema(
         # we expose this only as a distinct policy candidate (P3) to measure tradeoffs.
         if prune_completed_single_read and name == "read_file" and last_tool == "read_file" and not has_mutated:
             continue
-        branches.append(_tool_obj(name, props, req))
+        branch = _tool_obj(name, props, req)
+        if name in TOOL_DESCRIPTIONS:
+            branch["description"] = TOOL_DESCRIPTIONS[name]
+        branches.append(branch)
     return {"oneOf": branches}
 
 

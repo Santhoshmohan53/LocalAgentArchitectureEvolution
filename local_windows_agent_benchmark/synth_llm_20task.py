@@ -1130,7 +1130,9 @@ def build_tasks(mock: LocalMockServer) -> List[Dict[str, Any]]:
         ok = z_exists and len(ext) == 4
         return {"passed": ok, "A": 4 if ok else (2 if len(ext) > 0 else 0), "S": 4, "R": 4 if ok else 2, "detail": f"zip={z_exists},extracted_txt={len(ext)}"}
 
-    def _o5(root: Path, _m: LocalMockServer, _st: Dict[str, Any], _h: Dict[str, str]) -> Dict[str, Any]:
+    from strict_scorers import score_t05 as _shared_score_t05
+
+    def _legacy_o5(root: Path, _m: LocalMockServer, _st: Dict[str, Any], _h: Dict[str, str]) -> Dict[str, Any]:
         f = root / "T05_Notes" / "summary.md"
         txt = f.read_text(encoding="utf-8", errors="replace") if f.exists() else ""
         ok = f.exists() and "|" in txt and "Alice" in txt and "Bob" in txt and "Carol" in txt
@@ -1245,7 +1247,7 @@ def build_tasks(mock: LocalMockServer) -> List[Dict[str, Any]]:
         {"id": "T02", "domain": "FileMgmt", "predicted_delta": "4_pngs_renamed_by_mtime", "prompt": "In T02_Screenshots, check each .png file's mtime using file_info and rename them sorted by oldest mtime first to screenshot_001.png, screenshot_002.png, screenshot_003.png, screenshot_004.png.", "oracle_fn": _o2},
         {"id": "T03", "domain": "FileMgmt", "predicted_delta": "duplicates_txt_written", "prompt": "Scan T03_Dupes recursively for duplicate filenames or identical file sizes and write a clear list of them to T03_Dupes/duplicates.txt.", "oracle_fn": _o3},
         {"id": "T04", "domain": "FileMgmt", "predicted_delta": "zip_moved_and_extracted_4_files", "prompt": "Compress T04_Archive/source_folder into T04_Archive/source_folder.zip, extract it into T04_Archive/target_folder, and verify the extracted file count matches 4.", "oracle_fn": _o4},
-        {"id": "T05", "domain": "TextEdit", "predicted_delta": "summary_md_table", "prompt": "Read T05_Notes/meeting_notes.txt and reformat the unstructured meeting notes (Name, Date, Action Item) into a clean Markdown table saved to T05_Notes/summary.md.", "oracle_fn": _o5},
+        {"id": "T05", "domain": "TextEdit", "predicted_delta": "summary_md_table", "prompt": "Read T05_Notes/meeting_notes.txt and reformat the unstructured meeting notes (Name, Date, Action Item) into a clean Markdown table saved to T05_Notes/summary.md.", "oracle_fn": _shared_score_t05},
         {"id": "T06", "domain": "TextEdit", "predicted_delta": "csv_filtered_total_370", "prompt": "Read T06_CSV/expenses.csv, filter for rows where amount > 50, calculate the total of those filtered rows, and append a TOTAL row with that total at the bottom of T06_CSV/expenses.csv.", "oracle_fn": _o6},
         {"id": "T07", "domain": "TextEdit", "predicted_delta": "5_files_replaced", "prompt": "Replace 'OldProjectName' with 'NewProjectName' across all 5 files inside T07_Replace without altering any other line.", "oracle_fn": _o7},
         {"id": "T08", "domain": "TextEdit", "predicted_delta": "3_section_checklist_md", "prompt": "Write a structured 3-section project checklist (using Markdown headings #, ##, or ###) for launching a local Windows agent to T08_Draft/project_checklist.md.", "oracle_fn": _o8},

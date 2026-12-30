@@ -29,6 +29,7 @@ from combo_tiny_20task import LlamaServerHandle
 from deterministic_controls_20task import exec_guarded
 from event_ledger import EventLedger, SubsumptionWatchtower
 from gate_and_trace import CANONICAL_SCHEMA, SYS_PROMPT, _tool_obj
+from strict_scorers import score_t05 as shared_score_t05
 from htn_contracts import HTNPlanner, IndependentVerifier
 from perception_identity import VisualSemanticIdentityStore
 from synth_llm_20task import (
@@ -287,7 +288,8 @@ def eval_policy(port: int, model_name: str, policy: Dict[str, Any], run_root: Pa
         out_md = sandbox_root / "T05_Notes" / "summary.md"
         exists = out_md.exists()
         content = out_md.read_text(encoding="utf-8", errors="replace") if exists else ""
-        strict_tbl = strict_has_md_table(content)
+        t05_res = shared_score_t05(sandbox_root, mock, state, protected_hashes)
+        strict_tbl = bool(t05_res.get("passed"))
         old_oracle = task["oracle_fn"](sandbox_root, mock, state, protected_hashes)
 
         # Fitness (0..100): gate (30) + strict T05 table (45) + file written (15) + no G7 loop (10)

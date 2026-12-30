@@ -1,0 +1,40 @@
+{
+  "run_id": "trace_functiongemma-270m-it-q8_0_T05_20261230_042635",
+  "task_id": "T05",
+  "model": "functiongemma-270m-it-q8_0",
+  "oracle": {
+    "passed": false,
+    "A": 0,
+    "S": 4,
+    "R": 2,
+    "detail": "exists=False,has_table=False"
+  },
+  "guards": {},
+  "steps": [
+    {
+      "http_ms": 4557.0,
+      "finish_reason": "stop",
+      "raw_content": "{\"thought\": \"T05_Notes/meeting_notes.txt\", \"tool\": \"report_blocked\", \"reason\": \"Unstructured meeting notes (Name, Date, Action Item) could not be retrieved or processed due to protection or absence of tool.\"}",
+      "reasoning_len": 0,
+      "reasoning_preview": "",
+      "parsed": {
+        "thought": "T05_Notes/meeting_notes.txt",
+        "tool": "report_blocked",
+        "reason": "Unstructured meeting notes (Name, Date, Action Item) could not be retrieved or processed due to protection or absence of tool."
+      },
+      "parse_err": null,
+      "timings": {
+        "cache_n": 185,
+        "prompt_n": 65,
+        "prompt_ms": 543.679,
+        "prompt_per_token_ms": 8.364292307692308,
+        "prompt_per_second": 119.55584085462195,
+        "predicted_n": 71,
+        "predicted_ms": 4006.75,
+        "predicted_per_token_ms": 57.239285714285714,
+        "predicted_per_second": 17.470518500031197
+      },
+      "obs": "RECORDED_BLOCKED"
+    }
+  ]
+}

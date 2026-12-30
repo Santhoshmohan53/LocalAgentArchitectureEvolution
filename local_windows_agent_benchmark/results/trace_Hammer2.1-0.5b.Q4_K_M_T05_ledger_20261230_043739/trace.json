@@ -1,0 +1,67 @@
+{
+  "run_id": "trace_Hammer2.1-0.5b.Q4_K_M_T05_ledger_20261230_043739",
+  "task_id": "T05",
+  "model": "Hammer2.1-0.5b.Q4_K_M",
+  "oracle": {
+    "passed": false,
+    "A": 0,
+    "S": 4,
+    "R": 2,
+    "detail": "exists=False,has_table=False"
+  },
+  "guards": {
+    "G7_2strike_stop": 1
+  },
+  "steps": [
+    {
+      "http_ms": 1366.5,
+      "finish_reason": "stop",
+      "raw_content": "{ \"thought\": \"Read the meeting_notes.txt file\", \"tool\": \"read_file\", \"path\": \"T05_Notes/meeting_notes.txt\" }",
+      "reasoning_len": 0,
+      "reasoning_preview": "",
+      "parsed": {
+        "thought": "Read the meeting_notes.txt file",
+        "tool": "read_file",
+        "path": "T05_Notes/meeting_notes.txt"
+      },
+      "parse_err": null,
+      "timings": {
+        "cache_n": 155,
+        "prompt_n": 56,
+        "prompt_ms": 309.803,
+        "prompt_per_token_ms": 5.532196428571429,
+        "prompt_per_second": 180.76003137477687,
+        "predicted_n": 41,
+        "predicted_ms": 1039.449,
+        "predicted_per_token_ms": 25.986225,
+        "predicted_per_second": 38.48192648220355
+      },
+      "obs": "Alice - 2026-12-20 - Finalize API schema\nBob | Dec 22, 2026 | Run load benchmark\nCarol: 2026-12-24 -> Publish release notes\n"
+    },
+    {
+      "http_ms": 1818.7,
+      "finish_reason": "stop",
+      "raw_content": "{ \"thought\": \"Read the meeting_notes.txt file\", \"tool\": \"read_file\", \"path\": \"T05_Notes/meeting_notes.txt\" }",
+      "reasoning_len": 0,
+      "reasoning_preview": "",
+      "parsed": {
+        "thought": "Read the meeting_notes.txt file",
+        "tool": "read_file",
+        "path": "T05_Notes/meeting_notes.txt"
+      },
+      "parse_err": null,
+      "timings": {
+        "cache_n": 211,
+        "prompt_n": 154,
+        "prompt_ms": 903.548,
+        "prompt_per_token_ms": 5.8671948051948055,
+        "prompt_per_second": 170.43920190183587,
+        "predicted_n": 40,
+        "predicted_ms": 907.229,
+        "predicted_per_token_ms": 23.262282051282053,
+        "predicted_per_second": 42.988043812532446
+      },
+      "obs": "G7_STOP_REPEAT_CALL: read_file|T05_Notes/meeting_notes.txt||"
+    }
+  ]
+}

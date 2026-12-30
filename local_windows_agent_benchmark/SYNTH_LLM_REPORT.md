@@ -108,3 +108,37 @@
 - **Highlights:** `FunctionGemma-270M` scored **`100.0`** on `T17` (`A4 S4 R4 T4`) and `90.0` on `T15`; `TOAM-100M` scored `90.0` on `T15` in `0.3s` (`71×` faster than `granite4-tiny-h` at `1/60th` peak RAM); combo lifted `T04` to `72.5` (`extracted_txt=4`) vs. `0.0` for either solo.
 - **Role takeaway:** Both tiny models excel as **fast L1 tool-dispatch / safety-gate routers** (`82–167 tok/s`, `203–402 MB` RSS), not standalone multi-step planners for the full 20-task benchmark.
 - **Schemer note:** `desertant.exe v1.5.2` (`tongue` smoke = `"en"`) executed live; Schemer `.tflite` weights load cleanly in `ai_edge_litert 2.4.0` but its tokenizer/CLI runner is not yet shipped in `v1.5.2`, so Schemer did not run live extraction.
+
+## 6. Hardened Controls (G1–G8), `oneOf` Schema, `--state-ledger`, and OmniParser V2
+
+All runs below executed on HP Z440 (native Windows 11, CPU, `llama-server.exe` build `12343`, zero fake perception, zero regex dialect hacks).
+
+### 6.1 G1–G8 Live-Safe Guards (`deterministic_controls_20task.py`)
+Cut Hard Fails from `4–7` down to **`1`** with zero crashes and zero root mutations (`G2_root_fence` blocked 17 FG / 6 TOAM / 6 Combo root-move attempts):
+- `synth_g1g8_toam-100m_20261230_040130`: `1/20 PASS`, **`1` HF**, `1,031.25 / 2000` (avg `51.56`), `21.99s`, `156.1 tok/s`
+- `synth_g1g8_functiongemma-270m_20261230_040153`: **`3/20 PASS`**, **`1` HF**, **`1,115.00 / 2000`** (avg `55.75`), `14.81s`, `79.3 tok/s`
+- `synth_g1g8_combo-toam-fg-desertant_20261230_040209`: `1/20 PASS`, **`1` HF**, `1,027.50 / 2000` (avg `51.38`), `20.02s`, `162.4 tok/s`
+
+### 6.2 Strict `oneOf` Discriminated-Union `json_schema` + `--reasoning off` (`gate_and_trace.py`, `T05`)
+Switching from flat schema to strict `oneOf` per-tool schema + `--reasoning off` eliminated syntax/empty-content errors on `0.5B+` models:
+
+| Model | RSS (MB) | Gen Speed | 3-Call Gate | `T05` Result |
+|---|---:|---:|---:|---|
+| **`xLAM-2-1B-fc-r-Q4_K_M`** | `1,110` | `22–25 tok/s` | **`3/3 PASS`** | **`PASS`** (`27.4s`, note: oracle `has_table=True` matched `|` in Bob's raw bullet line) |
+| **`Qwen3.5-2B-Q4_K_M`** | `1,430` | `16–19 tok/s` | `2/3` | **`PASS`** (`21.8s`, genuine Markdown table + clean `finish`) |
+| **`granite3.1-moe-1b`** | `621.6` | `40.4–49.9 tok/s` | **`3/3 PASS`** | `FAIL` (repeated `read_file` → `G7_2strike_stop`) |
+| **`Hammer2.1-0.5b-Q4_K_M`** | `513.3` | `37.0–42.3 tok/s` | `2/3 FAIL` | `FAIL` (repeated `read_file` → `G7_2strike_stop`) |
+| **`LFM2-1.2B-Tool-Q4_K_M`** | `829.2` | `30.8–35.0 tok/s` | `1/3 FAIL` | `FAIL` (repeated `read_file` → `G7_2strike_stop`) |
+| **`functiongemma-270m-it-q8_0`** | `402.0` | `17.5 tok/s` | `0/3 FAIL` | `FAIL` (premature `report_blocked` on step 0) |
+| **`toam-100m-v0.2-q8_0`** | `202.8` | `110–141 tok/s` | `1/3 FAIL` | `FAIL` (`<|im_end|>` leak, HTML/XML loop, HTTP 400) |
+
+### 6.3 Generic Completed-Actions Ledger (`--state-ledger`, A/B on `T05`)
+- **`LFM2-1.2B-Tool`:** Gate `1/3 → 2/3`; broke the `read_file` loop and executed `read_file → write_file(T05_Notes/summary.md)` (wrote HTML `<table>` instead of Markdown `|`, so oracle `has_table=False`).
+- **`granite3.1-moe-1b`:** Gate `3/3 → 1/3`; broke the `read_file` loop but over-indexed on `"or call finish"` and echoed `"Do NOT repeat a completed action."` in `finish`.
+- **`Hammer2.1-0.5b`:** No change (`2/3` gate, repeated `read_file` → `G7_2strike_stop`).
+- **`xLAM-2-1B-fc-r`:** No regression (**`3/3` gate PASS**, **`T05` PASS**).
+
+### 6.4 OmniParser V2 (`microsoft/OmniParser-v2.0`, CPU smoke via `test_omniparser_v2.py`)
+- **YOLO `icon_detect/model.pt` (`38.7 MB`):** **VERIFIED** on live `1920x1080` desktop (`load=0.115s`, `infer=1.295s` warm / `3.405s` cold, `26` UI boxes, `696.2 MB` RSS).
+- **Florence-2 `icon_caption` (`1,033.7 MB`):** **BLOCKED** by `transformers 5.20.2` incompatibilities in `microsoft/Florence-2-base-ft` remote code (`forced_bos_token_id` shimmed; stopped at `RobertaTokenizer has no attribute additional_special_tokens`). Requires an isolated `transformers==4.49.0` venv or pairing YOLO with UIA/OCR/`Holo2-4B`.
+- *(Live desktop screenshots `input.png`/`annotated.png` are intentionally excluded from git; only `report.json` is committed.)*

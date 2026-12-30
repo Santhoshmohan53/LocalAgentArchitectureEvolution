@@ -1,0 +1,16 @@
+{
+  "model_dir": "C:\\AI\\models\\OmniParser-v2.0",
+  "device": "cpu",
+  "rss_start_mb": 435.7,
+  "image_source": "live_desktop",
+  "image_size": [
+    1920,
+    1080
+  ],
+  "yolo_load_s": 0.191,
+  "rss_after_yolo_mb": 551.1,
+  "yolo_infer_s": 3.405,
+  "num_boxes": 26,
+  "florence_status": "ERROR: AttributeError: 'Florence2LanguageConfig' object has no attribute 'forced_bos_token_id'",
+  "rss_peak_mb": 692.0
+}

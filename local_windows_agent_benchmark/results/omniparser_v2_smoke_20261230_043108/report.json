@@ -1,0 +1,16 @@
+{
+  "model_dir": "C:\\AI\\models\\OmniParser-v2.0",
+  "device": "cpu",
+  "rss_start_mb": 436.2,
+  "image_source": "live_desktop",
+  "image_size": [
+    1920,
+    1080
+  ],
+  "yolo_load_s": 0.115,
+  "rss_after_yolo_mb": 552.0,
+  "yolo_infer_s": 1.295,
+  "num_boxes": 26,
+  "florence_status": "ERROR: AttributeError: RobertaTokenizer has no attribute additional_special_tokens",
+  "rss_peak_mb": 712.8
+}

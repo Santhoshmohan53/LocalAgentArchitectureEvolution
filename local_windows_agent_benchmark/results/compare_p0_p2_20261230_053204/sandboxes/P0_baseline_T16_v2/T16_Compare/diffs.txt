@@ -1,0 +1,17 @@
+Here are the differences:
+
+File A: version_a.txt
+File B: version_b.txt
+
+Differences:
+- Key: 'key1'
+  - Old Value: 'old_value1'
+  - New Value: 'new_value1'
+
+- Key: 'key2'
+  - Old Value: 'old_value2'
+  - New Value: 'new_value2'
+
+- Key: 'key3'
+  - Old Value: 'old_value3'
+  - New Value: 'new_value3'

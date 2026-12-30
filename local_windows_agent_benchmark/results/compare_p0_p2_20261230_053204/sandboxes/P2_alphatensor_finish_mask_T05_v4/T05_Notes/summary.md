@@ -1,0 +1,7 @@
+# Meeting Notes
+
+| Name | Date | Action Item |
+| --- | --- | --- |
+| Sofia | 2026-11-13 | Patch TLS config |
+| Omar | Nov 15, 2026 | Ship release notes |
+| Amina: 2026-11-17 | Prepare demo deck |

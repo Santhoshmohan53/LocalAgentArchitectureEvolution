@@ -1,0 +1,4 @@
+name=Omar Tester2
+email=tester2@example.invalid
+company=LocalCo2
+message=Draft test 2.

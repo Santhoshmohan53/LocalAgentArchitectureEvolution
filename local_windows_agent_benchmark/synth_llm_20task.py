@@ -745,6 +745,8 @@ class SynthesisLLMSession:
                 return f"ERROR: {err}"
             if not p.exists():
                 return f"ERROR: file not found: {p}"
+            if p.is_dir():
+                return f"ERROR: path is a directory, not a file — use list_dir: {p}"
             if p.suffix.lower() in (".png", ".zip", ".bin"):
                 return f"BINARY_FILE size={p.stat().st_size} sha256={sha256_file(p)}"
             return p.read_text(encoding="utf-8", errors="replace")[:4000]

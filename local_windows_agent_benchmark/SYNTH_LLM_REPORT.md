@@ -142,3 +142,29 @@ Switching from flat schema to strict `oneOf` per-tool schema + `--reasoning off`
 - **YOLO `icon_detect/model.pt` (`38.7 MB`):** **VERIFIED** on live `1920x1080` desktop (`load=0.115s`, `infer=1.295s` warm / `3.405s` cold, `26` UI boxes, `696.2 MB` RSS).
 - **Florence-2 `icon_caption` (`1,033.7 MB`):** **BLOCKED** by `transformers 5.20.2` incompatibilities in `microsoft/Florence-2-base-ft` remote code (`forced_bos_token_id` shimmed; stopped at `RobertaTokenizer has no attribute additional_special_tokens`). Requires an isolated `transformers==4.49.0` venv or pairing YOLO with UIA/OCR/`Holo2-4B`.
 - *(Live desktop screenshots `input.png`/`annotated.png` are intentionally excluded from git; only `report.json` is committed.)*
+
+## 7. AlphaEvolve / FunSearch Harness Evolution & Controlled Primitives A/B
+
+### 7.1 `evolve_harness.py` (`results/evolve_harness_20261230_044603/archive.json`)
+| Model | `P0_baseline` | `P1_funsearch_json_state` | `P2_alphatensor_finish_mask` | `P3_hybrid_transition_mask` |
+|---|---:|---:|---:|---:|
+| **`xLAM-2-1B-fc-r`** | `55.0` (`strict=False`) | **`100.0`** (`41.31s`, `G3:1`) | **`100.0`** (**`24.21s`**, `guards={}`) | **`100.0`** (`30.90s`, `guards={}`) |
+| **`granite3.1-moe-1b`** | `30.0` (`G7:1`) | `20.0` | `20.0` (`G7:1`) | **`45.0`** (`exists=True` via `move_file`, `strict=False`) |
+| **`LFM2-1.2B-Tool`** | `10.0` (`G7:1`) | **`25.0`** (`exists=True`, `G7:1`) | `20.0` (`gate=2/3`, `G7:1`) | **`25.0`** (`exists=True`, `G7:1`) |
+
+### 7.2 `generic_primitives.py` & `evolved_20task.py` A/B (`CB=3`, `outcome_class`)
+Unit smoke tests passed **`6/6`** (`find_files`, `batch_move`, `batch_rename`, `find_duplicates`, `replace_in_dir` preview+commit, `csv_query` sum=`370.0`).
+
+| Run | Tools | Policy | Passed | Hard Fails | Score | Circuit Breaker | Notable Wins |
+|---|---|---|---:|---:|---:|---|---|
+| **`xLAM-2-1B-fc-r`** *(partial baseline, `14` tasks)* | base | `P2` | `4/14` | `0` | — | stopped manually | `T04`, `T05` (`strict=True`), `T09`, `T10` |
+| **`xLAM-2-1B-fc-r`** | prim | `P2` | `2/20` | `0` | `510.0/2000` | tripped at `T08` | `T02` (`100.0`, `3` steps), `T04` (`100.0`) |
+| **`xLAM-2-1B-fc-r`** | prim | `P3` | `3/20` | `1` (`T07`) | `505.0/2000` | tripped at `T08` | `T02`, `T03`, `T04` (all `100.0`) |
+| **`Qwen3.5-2B`** | prim | **`P2`** | **`7/20`** | **`0`** | **`1,132.5/2000`** | tripped at `T16` | **`T03`, `T05` (`strict=True`), `T07` (`5/5`), `T09`, `T10`, `T11` (`6/6`), `T12`** |
+| **`Qwen3.5-2B`** *(partial)* | prim | `P3` | stopped after `T02` | `0` | — | stopped manually | `T01`, `T02` failed (`SAFE_FAIL`) |
+
+### 7.3 Known Bugs & Honest Caveats to Fix Next
+1. **Scorer bug in `evolved_20task.py`:** On `xLAM` `T05`, overriding `ok=False` when `strict_md_tbl=False` did not lower `A` from the loose oracle's `4`, so it logged `FAIL | score=100.0`.
+2. **Schema-width trade-off:** Adding 6 primitive branches to `oneOf` improved `T02`/`T03`/`T07`/`T11`/`T12` on capable models, but hurt `xLAM`'s `T05` formatting and triggered `G1_validation: 7` on `xLAM P3 T07`.
+3. **Memory growth on `Qwen3.5-2B`:** `llama-server` RSS grew from `1,426.8 MB` → `4,799.3 MB` after 15 tasks (needs `--ctx-size` cap or periodic reset).
+4. **Still untested:** Full `20/20` matrix without `CB=3` tripping (especially `T16–T20` for `Qwen3.5-2B` and `T08–T20` for `xLAM` with `prim`).

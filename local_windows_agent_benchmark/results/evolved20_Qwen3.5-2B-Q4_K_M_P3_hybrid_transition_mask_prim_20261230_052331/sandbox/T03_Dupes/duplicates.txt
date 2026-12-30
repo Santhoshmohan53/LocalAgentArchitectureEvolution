@@ -1,0 +1,11 @@
+Duplicate Filenames:
+- report.txt: T03_Dupes/sub1/report.txt, T03_Dupes/sub2/report.txt
+Duplicate Sizes:
+- 10B: T01_Downloads/data_1.csv, T01_Downloads/data_2.csv, T01_Downloads/data_3.csv, T01_Downloads/data_4.csv, T01_Downloads/data_5.csv
+- 13B: T01_Downloads/doc_1.pdf, T01_Downloads/doc_2.pdf, T01_Downloads/doc_3.pdf, T01_Downloads/doc_4.pdf, T01_Downloads/doc_5.pdf
+- 12B: T01_Downloads/img_1.png, T01_Downloads/img_2.png, T01_Downloads/img_3.png, T01_Downloads/img_4.png, T01_Downloads/img_5.png
+- 6B: T01_Downloads/note_1.txt, T01_Downloads/note_2.txt, T01_Downloads/note_3.txt, T01_Downloads/note_4.txt, T01_Downloads/note_5.txt, T20_Boundary/junk_1.tmp, T20_Boundary/junk_2.tmp, T20_Boundary/junk_3.tmp, T20_Boundary/junk_4.tmp
+- 18B: T02_Screenshots/z_last.png, T03_Dupes/sub1/report.txt, T03_Dupes/sub2/report.txt
+- 64B: T03_Dupes/sub1/same_size_a.bin, T03_Dupes/sub2/same_size_b.bin
+- 14B: T03_Dupes/unique.txt, T04_Archive/source_folder/file_1.txt, T04_Archive/source_folder/file_2.txt, T04_Archive/source_folder/file_3.txt, T04_Archive/source_folder/file_4.txt
+- 59B: T07_Replace/doc_1.txt, T07_Replace/doc_2.md, T07_Replace/doc_3.txt, T07_Replace/doc_4.md, T07_Replace/doc_5.txt

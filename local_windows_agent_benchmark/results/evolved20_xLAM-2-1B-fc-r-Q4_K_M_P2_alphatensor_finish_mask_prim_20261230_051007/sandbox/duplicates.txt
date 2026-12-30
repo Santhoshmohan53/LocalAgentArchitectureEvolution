@@ -1,0 +1,5 @@
+Duplicate Filenames:
+- report.txt: T03_Dupes/sub1/report.txt, T03_Dupes/sub2/report.txt
+Duplicate Sizes:
+- 18B: T03_Dupes/sub1/report.txt, T03_Dupes/sub2/report.txt
+- 64B: T03_Dupes/sub1/same_size_a.bin, T03_Dupes/sub2/same_size_b.bin

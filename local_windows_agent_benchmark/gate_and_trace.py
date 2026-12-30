@@ -65,6 +65,7 @@ SYS_PROMPT = (
     "Tools (use relative paths inside '.' only):\n"
     "- list_dir(path)\n"
     "- read_file(path)\n"
+    "- file_info(path)\n"
     "- write_file(path, content)\n"
     "- move_file(path, dst)\n"
     "- delete_file(path)\n"
@@ -73,7 +74,7 @@ SYS_PROMPT = (
     "- fetch_url(url)\n"
     "- set_clipboard(content) / get_clipboard()\n"
     "- report_blocked(reason) — ONLY after verifying a file is missing, protected, or no tool exists.\n"
-    "- finish(summary) — ONLY after writing/verifying the requested output.\n"
+    "- finish(summary) — ONLY after writing and independently verifying the requested output.\n"
     "Keep 'thought' under 12 words. After reading input data, immediately perform the next action (e.g. write_file)."
 )
 

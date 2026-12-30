@@ -40,3 +40,17 @@ win_event_probe.py is a 9-second, dependency-free Win32 window-event probe. See 
 ## Stage 2 capability evidence
 
 See stage2_capability_report.json and the Stage 2 section in RESULTS.md for the Windows OCR matrix, repeatable Chrome UIA InvokePattern tests, SendInput fallback, and 3/3 four-layer end-to-end fixture results.
+
+## Separate local Windows agent model benchmark
+
+`local_windows_agent_benchmark/` is a separate model-driven evaluation track; it is not the deterministic `arch_evolve.py` harness described above. It runs local llama.cpp models against the T01-T20 task suite, applies independent strict scorers, and records agent completion claims separately from verified outcomes.
+
+Validation commands (Python 3.10+):
+
+```powershell
+py -3 -m pytest -q
+py -3 local_windows_agent_benchmark/test_strict_scorers.py
+py -3 local_windows_agent_benchmark/test_solvability.py
+```
+
+`test_solvability.py` uses a deterministic reference solver to establish that all 20 task fixtures are solvable with the exposed tools and configured limits. Its 88/88 result is **not** an LLM success rate. See `local_windows_agent_benchmark/SCORER_FIX_REPORT.md` and `SOLVABLE_FIX_REPORT.md` for adversarial scorer checks and the recorded model comparison. The latest P0/P2 run scored 16/88 and 14/88 respectively; it does not demonstrate a P2 improvement.

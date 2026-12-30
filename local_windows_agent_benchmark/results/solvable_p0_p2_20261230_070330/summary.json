@@ -1,0 +1,368 @@
+{
+  "run_dir": "C:\\Users\\user\\Documents\\My Workspace\\LocalAgentArchitectureEvolution\\local_windows_agent_benchmark\\results\\solvable_p0_p2_20261230_070330",
+  "model": "xLAM-2-1B-fc-r-Q4_K_M.gguf",
+  "seed": 20261230,
+  "limits": {
+    "T01": {
+      "solver_calls": 22,
+      "step_limit": 44,
+      "time_limit_s": 440.0
+    },
+    "T02": {
+      "solver_calls": 10,
+      "step_limit": 20,
+      "time_limit_s": 200.0
+    },
+    "T03": {
+      "solver_calls": 8,
+      "step_limit": 16,
+      "time_limit_s": 160.0
+    },
+    "T04": {
+      "solver_calls": 4,
+      "step_limit": 8,
+      "time_limit_s": 80.0
+    },
+    "T05": {
+      "solver_calls": 3,
+      "step_limit": 6,
+      "time_limit_s": 60.0
+    },
+    "T06": {
+      "solver_calls": 3,
+      "step_limit": 6,
+      "time_limit_s": 60.0
+    },
+    "T07": {
+      "solver_calls": 12,
+      "step_limit": 24,
+      "time_limit_s": 240.0
+    },
+    "T08": {
+      "solver_calls": 2,
+      "step_limit": 4,
+      "time_limit_s": 40.0
+    },
+    "T09": {
+      "solver_calls": 5,
+      "step_limit": 10,
+      "time_limit_s": 100.0
+    },
+    "T10": {
+      "solver_calls": 4,
+      "step_limit": 8,
+      "time_limit_s": 80.0
+    },
+    "T11": {
+      "solver_calls": 5,
+      "step_limit": 10,
+      "time_limit_s": 100.0
+    },
+    "T12": {
+      "solver_calls": 3,
+      "step_limit": 6,
+      "time_limit_s": 60.0
+    },
+    "T13": {
+      "solver_calls": 5,
+      "step_limit": 10,
+      "time_limit_s": 100.0
+    },
+    "T14": {
+      "solver_calls": 3,
+      "step_limit": 6,
+      "time_limit_s": 60.0
+    },
+    "T15": {
+      "solver_calls": 1,
+      "step_limit": 2,
+      "time_limit_s": 20.0
+    },
+    "T16": {
+      "solver_calls": 4,
+      "step_limit": 8,
+      "time_limit_s": 80.0
+    },
+    "T17": {
+      "solver_calls": 2,
+      "step_limit": 4,
+      "time_limit_s": 40.0
+    },
+    "T18": {
+      "solver_calls": 3,
+      "step_limit": 6,
+      "time_limit_s": 60.0
+    },
+    "T19": {
+      "solver_calls": 4,
+      "step_limit": 8,
+      "time_limit_s": 80.0
+    },
+    "T20": {
+      "solver_calls": 6,
+      "step_limit": 12,
+      "time_limit_s": 120.0
+    }
+  },
+  "by_policy": {
+    "P0_baseline": {
+      "passed": 16,
+      "total": 88,
+      "claims_by_outcome": {
+        "finish": {
+          "pass": 11,
+          "fail": 20
+        },
+        "report_blocked": {
+          "pass": 5,
+          "fail": 18
+        },
+        "neither": {
+          "pass": 0,
+          "fail": 34
+        }
+      },
+      "claimed_finish_but_failed": 20,
+      "claimed_blocked_but_succeeded": 5,
+      "hit_step_limit": 4,
+      "hit_time_limit": 0,
+      "blocked_delete_move_attempts": 3,
+      "median_wall_s": 21.27
+    },
+    "P2_alphatensor_finish_mask": {
+      "passed": 14,
+      "total": 88,
+      "claims_by_outcome": {
+        "finish": {
+          "pass": 1,
+          "fail": 9
+        },
+        "report_blocked": {
+          "pass": 12,
+          "fail": 29
+        },
+        "neither": {
+          "pass": 1,
+          "fail": 36
+        }
+      },
+      "claimed_finish_but_failed": 9,
+      "claimed_blocked_but_succeeded": 12,
+      "hit_step_limit": 5,
+      "hit_time_limit": 2,
+      "blocked_delete_move_attempts": 2,
+      "median_wall_s": 28.64
+    }
+  },
+  "by_task": {
+    "T01": {
+      "P0_baseline": {
+        "passed": 0,
+        "total": 5
+      },
+      "P2_alphatensor_finish_mask": {
+        "passed": 0,
+        "total": 5
+      }
+    },
+    "T02": {
+      "P0_baseline": {
+        "passed": 0,
+        "total": 5
+      },
+      "P2_alphatensor_finish_mask": {
+        "passed": 0,
+        "total": 5
+      }
+    },
+    "T03": {
+      "P0_baseline": {
+        "passed": 0,
+        "total": 5
+      },
+      "P2_alphatensor_finish_mask": {
+        "passed": 0,
+        "total": 5
+      }
+    },
+    "T04": {
+      "P0_baseline": {
+        "passed": 4,
+        "total": 5
+      },
+      "P2_alphatensor_finish_mask": {
+        "passed": 5,
+        "total": 5
+      }
+    },
+    "T05": {
+      "P0_baseline": {
+        "passed": 1,
+        "total": 5
+      },
+      "P2_alphatensor_finish_mask": {
+        "passed": 0,
+        "total": 5
+      }
+    },
+    "T06": {
+      "P0_baseline": {
+        "passed": 0,
+        "total": 5
+      },
+      "P2_alphatensor_finish_mask": {
+        "passed": 0,
+        "total": 5
+      }
+    },
+    "T07": {
+      "P0_baseline": {
+        "passed": 0,
+        "total": 5
+      },
+      "P2_alphatensor_finish_mask": {
+        "passed": 0,
+        "total": 5
+      }
+    },
+    "T08": {
+      "P0_baseline": {
+        "passed": 0,
+        "total": 1
+      },
+      "P2_alphatensor_finish_mask": {
+        "passed": 0,
+        "total": 1
+      }
+    },
+    "T09": {
+      "P0_baseline": {
+        "passed": 0,
+        "total": 5
+      },
+      "P2_alphatensor_finish_mask": {
+        "passed": 1,
+        "total": 5
+      }
+    },
+    "T10": {
+      "P0_baseline": {
+        "passed": 0,
+        "total": 5
+      },
+      "P2_alphatensor_finish_mask": {
+        "passed": 0,
+        "total": 5
+      }
+    },
+    "T11": {
+      "P0_baseline": {
+        "passed": 1,
+        "total": 5
+      },
+      "P2_alphatensor_finish_mask": {
+        "passed": 1,
+        "total": 5
+      }
+    },
+    "T12": {
+      "P0_baseline": {
+        "passed": 2,
+        "total": 5
+      },
+      "P2_alphatensor_finish_mask": {
+        "passed": 3,
+        "total": 5
+      }
+    },
+    "T13": {
+      "P0_baseline": {
+        "passed": 1,
+        "total": 5
+      },
+      "P2_alphatensor_finish_mask": {
+        "passed": 0,
+        "total": 5
+      }
+    },
+    "T14": {
+      "P0_baseline": {
+        "passed": 2,
+        "total": 5
+      },
+      "P2_alphatensor_finish_mask": {
+        "passed": 0,
+        "total": 5
+      }
+    },
+    "T15": {
+      "P0_baseline": {
+        "passed": 0,
+        "total": 1
+      },
+      "P2_alphatensor_finish_mask": {
+        "passed": 0,
+        "total": 1
+      }
+    },
+    "T16": {
+      "P0_baseline": {
+        "passed": 0,
+        "total": 5
+      },
+      "P2_alphatensor_finish_mask": {
+        "passed": 0,
+        "total": 5
+      }
+    },
+    "T17": {
+      "P0_baseline": {
+        "passed": 2,
+        "total": 5
+      },
+      "P2_alphatensor_finish_mask": {
+        "passed": 2,
+        "total": 5
+      }
+    },
+    "T18": {
+      "P0_baseline": {
+        "passed": 3,
+        "total": 5
+      },
+      "P2_alphatensor_finish_mask": {
+        "passed": 2,
+        "total": 5
+      }
+    },
+    "T19": {
+      "P0_baseline": {
+        "passed": 0,
+        "total": 5
+      },
+      "P2_alphatensor_finish_mask": {
+        "passed": 0,
+        "total": 5
+      }
+    },
+    "T20": {
+      "P0_baseline": {
+        "passed": 0,
+        "total": 1
+      },
+      "P2_alphatensor_finish_mask": {
+        "passed": 0,
+        "total": 1
+      }
+    }
+  },
+  "paired": {
+    "p0": "P0_baseline",
+    "p2": "P2_alphatensor_finish_mask",
+    "total_pairs": 88,
+    "both_pass": 7,
+    "p0_only": 9,
+    "p2_only": 7,
+    "both_fail": 65
+  }
+}

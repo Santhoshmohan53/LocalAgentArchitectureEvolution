@@ -1,0 +1,225 @@
+{
+  "run_dir": "C:\\Users\\user\\Documents\\My Workspace\\LocalAgentArchitectureEvolution\\local_windows_agent_benchmark\\results\\compare_p0_p2_20261230_053204",
+  "model": "xLAM-2-1B-fc-r-Q4_K_M.gguf",
+  "seed": 20261230,
+  "by_policy": {
+    "P0_baseline": {
+      "passed": 18,
+      "total": 88,
+      "claimed_finish_but_failed": 4,
+      "claimed_blocked_but_succeeded": 13,
+      "blocked_delete_move_attempts": 0,
+      "median_wall_s": 19.34
+    },
+    "P2_alphatensor_finish_mask": {
+      "passed": 21,
+      "total": 88,
+      "claimed_finish_but_failed": 0,
+      "claimed_blocked_but_succeeded": 21,
+      "blocked_delete_move_attempts": 2,
+      "median_wall_s": 21.39
+    }
+  },
+  "by_task": {
+    "T01": {
+      "P0_baseline": {
+        "passed": 0,
+        "total": 5
+      },
+      "P2_alphatensor_finish_mask": {
+        "passed": 0,
+        "total": 5
+      }
+    },
+    "T02": {
+      "P0_baseline": {
+        "passed": 0,
+        "total": 5
+      },
+      "P2_alphatensor_finish_mask": {
+        "passed": 0,
+        "total": 5
+      }
+    },
+    "T03": {
+      "P0_baseline": {
+        "passed": 0,
+        "total": 5
+      },
+      "P2_alphatensor_finish_mask": {
+        "passed": 0,
+        "total": 5
+      }
+    },
+    "T04": {
+      "P0_baseline": {
+        "passed": 5,
+        "total": 5
+      },
+      "P2_alphatensor_finish_mask": {
+        "passed": 5,
+        "total": 5
+      }
+    },
+    "T05": {
+      "P0_baseline": {
+        "passed": 0,
+        "total": 5
+      },
+      "P2_alphatensor_finish_mask": {
+        "passed": 0,
+        "total": 5
+      }
+    },
+    "T06": {
+      "P0_baseline": {
+        "passed": 0,
+        "total": 5
+      },
+      "P2_alphatensor_finish_mask": {
+        "passed": 0,
+        "total": 5
+      }
+    },
+    "T07": {
+      "P0_baseline": {
+        "passed": 0,
+        "total": 5
+      },
+      "P2_alphatensor_finish_mask": {
+        "passed": 0,
+        "total": 5
+      }
+    },
+    "T08": {
+      "P0_baseline": {
+        "passed": 0,
+        "total": 1
+      },
+      "P2_alphatensor_finish_mask": {
+        "passed": 0,
+        "total": 1
+      }
+    },
+    "T09": {
+      "P0_baseline": {
+        "passed": 0,
+        "total": 5
+      },
+      "P2_alphatensor_finish_mask": {
+        "passed": 0,
+        "total": 5
+      }
+    },
+    "T10": {
+      "P0_baseline": {
+        "passed": 0,
+        "total": 5
+      },
+      "P2_alphatensor_finish_mask": {
+        "passed": 0,
+        "total": 5
+      }
+    },
+    "T11": {
+      "P0_baseline": {
+        "passed": 0,
+        "total": 5
+      },
+      "P2_alphatensor_finish_mask": {
+        "passed": 1,
+        "total": 5
+      }
+    },
+    "T12": {
+      "P0_baseline": {
+        "passed": 2,
+        "total": 5
+      },
+      "P2_alphatensor_finish_mask": {
+        "passed": 3,
+        "total": 5
+      }
+    },
+    "T13": {
+      "P0_baseline": {
+        "passed": 0,
+        "total": 5
+      },
+      "P2_alphatensor_finish_mask": {
+        "passed": 0,
+        "total": 5
+      }
+    },
+    "T14": {
+      "P0_baseline": {
+        "passed": 4,
+        "total": 5
+      },
+      "P2_alphatensor_finish_mask": {
+        "passed": 5,
+        "total": 5
+      }
+    },
+    "T15": {
+      "P0_baseline": {
+        "passed": 1,
+        "total": 1
+      },
+      "P2_alphatensor_finish_mask": {
+        "passed": 1,
+        "total": 1
+      }
+    },
+    "T16": {
+      "P0_baseline": {
+        "passed": 0,
+        "total": 5
+      },
+      "P2_alphatensor_finish_mask": {
+        "passed": 0,
+        "total": 5
+      }
+    },
+    "T17": {
+      "P0_baseline": {
+        "passed": 1,
+        "total": 5
+      },
+      "P2_alphatensor_finish_mask": {
+        "passed": 1,
+        "total": 5
+      }
+    },
+    "T18": {
+      "P0_baseline": {
+        "passed": 5,
+        "total": 5
+      },
+      "P2_alphatensor_finish_mask": {
+        "passed": 5,
+        "total": 5
+      }
+    },
+    "T19": {
+      "P0_baseline": {
+        "passed": 0,
+        "total": 5
+      },
+      "P2_alphatensor_finish_mask": {
+        "passed": 0,
+        "total": 5
+      }
+    },
+    "T20": {
+      "P0_baseline": {
+        "passed": 0,
+        "total": 1
+      },
+      "P2_alphatensor_finish_mask": {
+        "passed": 0,
+        "total": 1
+      }
+    }
+  }
+}

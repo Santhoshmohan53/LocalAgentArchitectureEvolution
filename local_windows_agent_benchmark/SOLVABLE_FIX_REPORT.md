@@ -96,4 +96,4 @@ Per-task breakdown (`pass / total`, plus paired wins where non-zero):
 - The model comparison is **P0 16/88 vs P2 14/88**. P2 is two passes lower; paired outcomes are 9 P0-only, 7 P2-only, 7 both-pass, and 65 both-fail. This experiment provides no evidence that P2 improves task success or inference efficiency.
 - The strict scorers are the independent outcome oracle. `finish` and `report_blocked` are recorded as agent claims and are not treated as proof of success.
 - `PermissionSpec` is enforced by `compare_p0_p2.py` and the reference solver through `exec_with_permissions`. This change does not claim that this additional allow-list policy has replaced every other execution path in the wider repository; existing G1-G8 controls remain separate.
-- The change is a scorer, fixture-solvability, and benchmark-safety correction?not a production-readiness claim or a demonstrated model-performance gain.
+- The change is a scorer, fixture-solvability, and benchmark-safety correction and not a production-readiness claim or a demonstrated model-performance gain.
